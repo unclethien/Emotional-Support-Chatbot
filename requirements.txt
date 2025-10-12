@@ -1,4 +1,21 @@
-streamlit
-requests
-pandas
+# Emotional Support Chatbot - Python Dependencies
+# ===============================================
+
+# Core Framework
+streamlit>=1.28.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Data Handling
+pandas>=2.0.0
+
+# Standard library modules (no installation needed, listed for reference)
+# - sqlite3: Database operations
+# - json: JSON handling
+# - uuid: Session ID generation
+# - datetime: Timestamp management
+# - typing: Type hints
+# - time: Retry delays
+# - os: File system operations
 
