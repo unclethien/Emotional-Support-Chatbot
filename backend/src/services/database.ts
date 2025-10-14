@@ -12,7 +12,6 @@ import type {
   Session,
   SessionWithStats,
   Persona,
-  UsageStats,
 } from "../types/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
