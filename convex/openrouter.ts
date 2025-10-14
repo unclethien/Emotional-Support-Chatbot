@@ -32,7 +32,8 @@ export const chat = action({
     }
 
     try {
-      const response = await fetch(
+      // Primary attempt: openai/gpt-oss-120b via Groq provider
+      const primaryResponse = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
           method: "POST",
@@ -43,7 +44,8 @@ export const chat = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "anthropic/claude-sonnet-4-20250514",
+            model: "openai/gpt-oss-120b",
+            provider: { order: ["groq"] },
             messages: [
               { role: "system", content: systemPrompt },
               ...args.messages,
@@ -54,9 +56,8 @@ export const chat = action({
         }
       );
 
-      if (!response.ok) {
-        // Fallback to Claude 3.5 Sonnet on error
-        console.log("Primary model failed, falling back to Claude 3.5 Sonnet");
+      if (!primaryResponse.ok) {
+        // Fallback: Same model via Baseten fp4 provider
         const fallbackResponse = await fetch(
           "https://openrouter.ai/api/v1/chat/completions",
           {
@@ -68,7 +69,8 @@ export const chat = action({
               "X-Title": "Emotional Support Chatbot",
             },
             body: JSON.stringify({
-              model: "anthropic/claude-3.5-sonnet",
+              model: "openai/gpt-oss-120b",
+              provider: { order: ["baseten/fp4"] },
               messages: [
                 { role: "system", content: systemPrompt },
                 ...args.messages,
@@ -84,19 +86,18 @@ export const chat = action({
           throw new Error(`OpenRouter API error: ${errorText}`);
         }
 
-        const fallbackData = await fallbackResponse.json();
+        const fb = await fallbackResponse.json();
         return {
-          content: fallbackData.choices[0].message.content,
-          inputTokens: fallbackData.usage?.prompt_tokens ?? 0,
-          outputTokens: fallbackData.usage?.completion_tokens ?? 0,
-          cost: calculateCost(fallbackData.usage),
+          content: fb.choices?.[0]?.message?.content ?? "",
+          inputTokens: fb.usage?.prompt_tokens ?? 0,
+          outputTokens: fb.usage?.completion_tokens ?? 0,
+          cost: calculateCost(fb.usage),
         };
       }
 
-      const data = await response.json();
-
+      const data = await primaryResponse.json();
       return {
-        content: data.choices[0].message.content,
+        content: data.choices?.[0]?.message?.content ?? "",
         inputTokens: data.usage?.prompt_tokens ?? 0,
         outputTokens: data.usage?.completion_tokens ?? 0,
         cost: calculateCost(data.usage),
