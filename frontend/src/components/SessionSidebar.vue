@@ -100,6 +100,11 @@ import ModelUsageSection from "@/components/ModelUsageSection.vue";
 import { Plus, Trash2 } from "lucide-vue-next";
 import type { Persona } from "@/types";
 
+// Emits
+const emit = defineEmits<{
+  close: [];
+}>();
+
 const chatStore = useChatStore();
 const sessionStore = useSessionStore();
 
@@ -116,6 +121,7 @@ const loadSession = async (id: string) => {
   try {
     await chatStore.loadSession(id);
     await sessionStore.loadCurrentSessionStats(id);
+    emit("close"); // Close mobile menu after loading session
   } catch (error) {
     console.error("Failed to load session:", error);
   }

@@ -56,11 +56,11 @@ Key principles:
  * Claude 4.5 pricing per 1M tokens
  */
 const PRICING = {
-  "anthropic/claude-3.5-sonnet": {
+  "anthropic/claude-4.5-sonnet": {
     input: 3.0,
     output: 15.0,
   },
-  "anthropic/claude-3.7-sonnet": {
+  "anthropic/claude-3.5-sonnet": {
     input: 3.0,
     output: 15.0,
   },
@@ -69,8 +69,8 @@ const PRICING = {
 class OpenRouterService {
   private apiKey: string;
   private baseUrl = "https://openrouter.ai/api/v1/chat/completions";
-  private primaryModel = "anthropic/claude-3.5-sonnet";
-  private fallbackModel = "anthropic/claude-3.7-sonnet";
+  private primaryModel = "anthropic/claude-4.5-sonnet" as const;
+  private fallbackModel = "anthropic/claude-3.5-sonnet" as const;
   private maxRetries = 3;
 
   constructor(apiKey: string) {

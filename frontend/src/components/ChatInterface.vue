@@ -8,14 +8,26 @@
         class="container mx-auto px-4 py-4 flex items-center justify-between"
       >
         <div class="flex items-center gap-3">
+          <!-- Hamburger Menu Button (mobile only) -->
+          <Button
+            v-if="showMobileMenuButton"
+            variant="ghost"
+            size="icon"
+            class="lg:hidden"
+            @click="$emit('open-menu')"
+          >
+            <Menu class="h-5 w-5" />
+          </Button>
+
           <h1
-            class="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent"
+            class="text-xl md:text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent"
           >
             Therapeutic Chatbot
           </h1>
           <Badge
             v-if="chatStore.currentPersona !== 'default'"
             variant="outline"
+            class="hidden sm:inline-flex"
           >
             {{ getPersonaName(chatStore.currentPersona) }}
           </Badge>
@@ -34,19 +46,20 @@
       <ScrollArea class="h-full" ref="scrollArea">
         <div class="container max-w-4xl mx-auto px-4 py-8">
           <!-- Welcome Message -->
-          <div v-if="!chatStore.hasMessages" class="text-center py-12">
-            <div class="text-6xl mb-4">🤖</div>
-            <h2 class="text-2xl font-semibold mb-2">
+          <div v-if="!chatStore.hasMessages" class="text-center py-8 md:py-12">
+            <div class="text-5xl md:text-6xl mb-4">🤖</div>
+            <h2 class="text-xl md:text-2xl font-semibold mb-2 px-4">
               Welcome to Your Therapeutic Companion
             </h2>
-            <p class="text-muted-foreground mb-6">
+            <p class="text-muted-foreground mb-6 px-4">
               I'm here to listen, support, and guide you. Share what's on your
               mind.
             </p>
-            <div class="flex flex-wrap gap-2 justify-center">
+            <div class="flex flex-wrap gap-2 justify-center px-4">
               <Button
                 variant="outline"
                 size="sm"
+                class="text-xs md:text-sm"
                 @click="sendSuggestion('How are you feeling today?')"
               >
                 How are you feeling today?
@@ -54,6 +67,7 @@
               <Button
                 variant="outline"
                 size="sm"
+                class="text-xs md:text-sm"
                 @click="sendSuggestion('I need someone to talk to')"
               >
                 I need someone to talk to
@@ -61,6 +75,7 @@
               <Button
                 variant="outline"
                 size="sm"
+                class="text-xs md:text-sm"
                 @click="sendSuggestion('Tell me about yourself')"
               >
                 Tell me about yourself
@@ -96,7 +111,7 @@
 
     <!-- Input Area -->
     <div class="border-t bg-card/50 backdrop-blur-sm">
-      <div class="container max-w-4xl mx-auto px-4 py-4">
+      <div class="container max-w-4xl mx-auto px-4 py-3 md:py-4">
         <form @submit.prevent="handleSend" class="flex gap-2">
           <div class="flex-1 relative">
             <Input
@@ -104,7 +119,7 @@
               placeholder="Type your message..."
               :disabled="chatStore.isLoading"
               :maxlength="1000"
-              class="pr-16"
+              class="pr-16 text-sm md:text-base"
             />
             <div
               class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground"
@@ -116,25 +131,29 @@
             type="submit"
             :disabled="!inputMessage.trim() || chatStore.isLoading"
             size="lg"
+            class="px-3 md:px-4"
           >
             <Send class="h-4 w-4" />
           </Button>
         </form>
 
         <!-- Quick Actions -->
-        <div v-if="chatStore.hasMessages" class="flex gap-2 mt-2">
+        <div v-if="chatStore.hasMessages" class="flex gap-2 mt-2 flex-wrap">
           <Button
             variant="ghost"
             size="sm"
+            class="text-xs"
             @click="regenerate"
             :disabled="chatStore.isLoading || chatStore.messages.length < 2"
           >
             <RotateCcw class="h-3 w-3 mr-1" />
-            Regenerate
+            <span class="hidden sm:inline">Regenerate</span>
+            <span class="sm:hidden">Regen</span>
           </Button>
           <Button
             variant="ghost"
             size="sm"
+            class="text-xs"
             @click="exportChat"
             :disabled="!chatStore.sessionId"
           >
@@ -158,8 +177,18 @@ import Badge from "@/components/ui/Badge.vue";
 import ScrollArea from "@/components/ui/ScrollArea.vue";
 import MessageBubble from "@/components/MessageBubble.vue";
 import TypingIndicator from "@/components/TypingIndicator.vue";
-import { Send, RotateCcw, Download, Moon, Sun } from "lucide-vue-next";
+import { Send, RotateCcw, Download, Moon, Sun, Menu } from "lucide-vue-next";
 import type { Persona } from "@/types";
+
+// Props
+defineProps<{
+  showMobileMenuButton?: boolean;
+}>();
+
+// Emits
+defineEmits<{
+  "open-menu": [];
+}>();
 
 const chatStore = useChatStore();
 const sessionStore = useSessionStore();

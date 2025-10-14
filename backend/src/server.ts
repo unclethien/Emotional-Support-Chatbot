@@ -53,7 +53,7 @@ app.listen(PORT, () => {
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   console.log(`📡 Server running on http://localhost:${PORT}`);
   console.log(`🏥 Health check: http://localhost:${PORT}/health`);
-  console.log(`🤖 AI Model: Claude 3.5 Sonnet (via OpenRouter)`);
+  console.log(`🤖 AI Model: Claude 4.5 Sonnet (via OpenRouter)`);
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
 });
 
