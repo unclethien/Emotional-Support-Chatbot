@@ -1,6 +1,6 @@
-# 💬 Therapeutic Chatbot
+# 💬 MindMate
 
-A modern, AI-powered therapeutic chatbot built with React, Claude Sonnet 4.5 (via OpenRouter), ShadCN UI, and Convex.
+A modern, AI-powered emotional support companion built with React, Claude Sonnet 4.5 (via OpenRouter), ShadCN UI, and Convex.
 
 ## ✨ Features
 
@@ -94,12 +94,14 @@ A modern, AI-powered therapeutic chatbot built with React, Claude Sonnet 4.5 (vi
 
 ### Personality System
 
-Shared context across components via React Context:
+Choose from 4 distinct AI companions, each with their own name and personality:
 
-- **Default**: Balanced, professional
-- **Friendly**: Warm, empathetic
-- **Calm**: Mindful, reflective
-- **Motivational**: Uplifting, energetic
+- 🧠 **Ello** (Default) - Balanced, thoughtful guide with emotional logic
+- ☀️ **Sunny** (Friendly) - Warm, empathetic companion like a trusted friend
+- 🌿 **Luma** (Calm) - Mindful, peaceful presence for reflection
+- 🔥 **Vee** (Motivational) - Uplifting, energetic coach who celebrates your strengths
+
+Each personality introduces themselves by name and maintains consistent character throughout conversations. See [PERSONALITY_NAMES.md](./PERSONALITY_NAMES.md) for details.
 
 ### Provider Infrastructure
 

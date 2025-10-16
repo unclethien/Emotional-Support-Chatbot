@@ -1,4 +1,4 @@
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Card } from "@/components/ui/card";
@@ -6,11 +6,16 @@ import { Badge } from "@/components/ui/badge";
 import PersonalityToggle from "./PersonalityToggle";
 import PersonalityOptions from "./PersonalityOptions";
 import ModelUsageSection from "./ModelUsageSection";
-import { Menu, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { formatDistanceToNow } from "date-fns";
+import { forwardRef, useImperativeHandle, useState } from "react";
+
+export type SessionSidebarRef = {
+  openMobileMenu: () => void;
+};
 
 interface SessionSidebarProps {
   currentSessionId: Id<"sessions"> | null;
@@ -19,48 +24,48 @@ interface SessionSidebarProps {
   onClearSession: () => void;
 }
 
-export default function SessionSidebar({
-  currentSessionId,
-  onNewSession,
-  onLoadSession,
-  onClearSession,
-}: SessionSidebarProps) {
-  return (
-    <>
-      {/* Desktop: Fixed sidebar */}
-      <div className="hidden lg:flex lg:w-80 lg:flex-col border-r bg-background" aria-label="Sidebar">
-        <SidebarContent
-          currentSessionId={currentSessionId}
-          onNewSession={onNewSession}
-          onLoadSession={onLoadSession}
-          onClearSession={onClearSession}
-        />
-      </div>
+const SessionSidebar = forwardRef<SessionSidebarRef, SessionSidebarProps>(
+  ({ currentSessionId, onNewSession, onLoadSession, onClearSession }, ref) => {
+    const [isOpen, setIsOpen] = useState(false);
 
-      {/* Mobile: Sheet drawer */}
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className="lg:hidden"
-            aria-label="Open sidebar menu"
-          >
-            <Menu className="h-4 w-4" />
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="w-80 p-0" aria-label="Sidebar">
+    useImperativeHandle(ref, () => ({
+      openMobileMenu: () => setIsOpen(true),
+    }));
+
+    return (
+      <>
+        {/* Desktop: Fixed sidebar */}
+        <div
+          className="hidden lg:flex lg:w-80 lg:flex-col border-r bg-background"
+          aria-label="Sidebar"
+        >
           <SidebarContent
             currentSessionId={currentSessionId}
             onNewSession={onNewSession}
             onLoadSession={onLoadSession}
             onClearSession={onClearSession}
           />
-        </SheetContent>
-      </Sheet>
-    </>
-  );
-}
+        </div>
+
+        {/* Mobile: Sheet drawer */}
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetContent side="left" className="w-80 p-0" aria-label="Sidebar">
+            <SidebarContent
+              currentSessionId={currentSessionId}
+              onNewSession={onNewSession}
+              onLoadSession={onLoadSession}
+              onClearSession={onClearSession}
+            />
+          </SheetContent>
+        </Sheet>
+      </>
+    );
+  }
+);
+
+SessionSidebar.displayName = "SessionSidebar";
+
+export default SessionSidebar;
 
 function SidebarContent({
   currentSessionId,
@@ -86,12 +91,12 @@ function SidebarContent({
 
   return (
     <div className="flex h-full flex-col">
-      {/* Header */}
-      <div className="p-4 border-b">
-        <h1 className="text-lg font-bold mb-3">💬 Therapeutic Chatbot</h1>
+      {/* Header - Fixed at top */}
+      <div className="flex-shrink-0 p-4 border-b bg-primary/5">
+        <h1 className="text-lg font-bold mb-3 text-primary">💬 MindMate</h1>
         <Button
           onClick={onNewSession}
-          className="w-full border-2 border-primary/20 hover:border-primary/40"
+          className="w-full shadow-sm"
           aria-label="Start a new chat session"
         >
           <Plus className="w-4 h-4 mr-2" aria-hidden="true" />
@@ -100,85 +105,88 @@ function SidebarContent({
         </Button>
       </div>
 
-      {/* Personality Toggle */}
-      <PersonalityToggle />
+      {/* Scrollable Content Area */}
+      <ScrollArea className="flex-1">
+        <div className="flex flex-col">
+          {/* Personality Toggle */}
+          <PersonalityToggle />
 
-      {/* Personality Options (conditional) */}
-      <PersonalityOptions />
+          {/* Personality Options (conditional) */}
+          <PersonalityOptions />
 
-      {/* Model Usage Accordion */}
-      <ModelUsageSection currentSessionId={currentSessionId} />
+          {/* Model Usage Accordion */}
+          <ModelUsageSection currentSessionId={currentSessionId} />
 
-      {/* Session History */}
-      <div className="flex-1 overflow-hidden">
-        <div className="p-4 border-b">
-          <h3 className="text-sm font-semibold text-muted-foreground">
-            Session History
-          </h3>
-        </div>
-        <ScrollArea className="h-full">
-          <div className="p-4 space-y-2">
-            {sessions?.map((session) => (
-              <Card
-                key={session._id}
-                className={`p-3 cursor-pointer transition-all hover:border-primary ${
-                  session._id === currentSessionId
-                    ? "border-primary bg-primary/5"
-                    : ""
-                }`}
-                onClick={() => onLoadSession(session._id)}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Badge variant="outline" className="text-xs">
-                        {session.persona === "default"
-                          ? "🤖"
-                          : session.persona === "friendly"
-                            ? "🤗"
-                            : session.persona === "calm"
-                              ? "🧘"
-                              : "⚡"}
-                      </Badge>
-                      <span className="text-xs text-muted-foreground">
-                        {formatDistanceToNow(new Date(session.createdAt), {
-                          addSuffix: true,
-                        })}
-                      </span>
+          {/* Session History */}
+          <div className="border-t">
+            <div className="p-4 border-b bg-muted/30">
+              <h3 className="text-sm font-semibold text-muted-foreground">
+                Session History
+              </h3>
+            </div>
+            <div className="p-4 space-y-2">
+              {sessions?.map((session) => (
+                <Card
+                  key={session._id}
+                  className={`p-3 cursor-pointer transition-all hover:border-primary ${
+                    session._id === currentSessionId
+                      ? "border-primary bg-primary/5"
+                      : ""
+                  }`}
+                  onClick={() => onLoadSession(session._id)}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <Badge variant="outline" className="text-xs">
+                          {session.persona === "default"
+                            ? "🤖"
+                            : session.persona === "friendly"
+                              ? "🤗"
+                              : session.persona === "calm"
+                                ? "🧘"
+                                : "⚡"}
+                        </Badge>
+                        <span className="text-xs text-muted-foreground">
+                          {formatDistanceToNow(new Date(session.createdAt), {
+                            addSuffix: true,
+                          })}
+                        </span>
+                      </div>
+                      <p className="text-sm line-clamp-2 break-words">
+                        {session.preview || "New conversation"}
+                      </p>
+                      <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
+                        <span>{session.messageCount} messages</span>
+                        <Badge variant="secondary" className="text-xs">
+                          ${session.totalCost.toFixed(4)}
+                        </Badge>
+                      </div>
                     </div>
-                    <p className="text-sm line-clamp-2 break-words">
-                      {session.preview || "New conversation"}
-                    </p>
-                    <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-                      <span>{session.messageCount} messages</span>
-                      <Badge variant="secondary" className="text-xs">
-                        ${session.totalCost.toFixed(4)}
-                      </Badge>
-                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 flex-shrink-0"
+                      onClick={(e) => handleDeleteSession(session._id, e)}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 flex-shrink-0"
-                    onClick={(e) => handleDeleteSession(session._id, e)}
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
+                </Card>
+              ))}
+
+              {sessions?.length === 0 && (
+                <div className="text-center text-sm text-muted-foreground py-8">
+                  No sessions yet. Start a new chat!
                 </div>
-              </Card>
-            ))}
-
-            {sessions?.length === 0 && (
-              <div className="text-center text-sm text-muted-foreground py-8">
-                No sessions yet. Start a new chat!
-              </div>
-            )}
+              )}
+            </div>
           </div>
-        </ScrollArea>
-      </div>
+        </div>
+      </ScrollArea>
 
-      {/* Footer */}
-      <div className="p-4 border-t">
+      {/* Footer - Fixed at bottom */}
+      <div className="flex-shrink-0 p-4 border-t bg-background">
         <Button
           variant="outline"
           className="w-full"

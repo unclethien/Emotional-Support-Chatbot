@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import SessionSidebar from "./components/SessionSidebar";
+import { useState, useEffect, useRef } from "react";
+import SessionSidebar, { type SessionSidebarRef } from "./components/SessionSidebar";
 import ChatInterface from "./components/ChatInterface";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
@@ -14,21 +14,17 @@ function AppContent() {
   const createSession = useMutation(api.chat.createSession);
   const sessions = useQuery(api.chat.getSessions);
   const { selectedPersona } = usePersonality();
+  const sidebarRef = useRef<SessionSidebarRef>(null);
 
-  // Auto-create session only if no sessions exist (first-time user)
+  // Auto-create session only if no sessions exist (first-time user) — keep but not required to chat now
   useEffect(() => {
     if (sessions !== undefined && !hasCheckedSessions) {
       setHasCheckedSessions(true);
-
       if (sessions.length === 0) {
-        // No sessions exist - create first one
-        createSession({ persona: selectedPersona }).then((sessionId) => {
-          setCurrentSessionId(sessionId);
-        });
+        // No eager creation — wait until user sends first message
       }
-      // If sessions exist, do nothing - user can click "New Chat" or load existing
     }
-  }, [sessions, hasCheckedSessions, createSession, selectedPersona]);
+  }, [sessions, hasCheckedSessions]);
 
   const handleNewSession = async () => {
     const sessionId = await createSession({ persona: selectedPersona });
@@ -43,16 +39,25 @@ function AppContent() {
     setCurrentSessionId(null);
   };
 
+  const handleMenuClick = () => {
+    sidebarRef.current?.openMobileMenu();
+  };
+
   return (
     <div className="flex h-screen overflow-hidden">
       <SessionSidebar
+        ref={sidebarRef}
         currentSessionId={currentSessionId}
         onNewSession={handleNewSession}
         onLoadSession={handleLoadSession}
         onClearSession={handleClearSession}
       />
       <div className="flex-1">
-        <ChatInterface sessionId={currentSessionId} />
+        <ChatInterface
+          sessionId={currentSessionId}
+          onSessionCreated={setCurrentSessionId}
+          onMenuClick={handleMenuClick}
+        />
       </div>
     </div>
   );

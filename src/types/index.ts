@@ -30,6 +30,7 @@ export interface PersonalityOption {
   id: Persona;
   emoji: string;
   name: string;
+  friendlyName: string;
   description: string;
 }
 

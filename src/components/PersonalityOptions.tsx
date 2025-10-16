@@ -1,29 +1,7 @@
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card } from "@/components/ui/card";
 import { usePersonality } from "@/hooks/usePersonality";
-import type { PersonalityOption } from "../types";
-
-const personalities: PersonalityOption[] = [
-  {
-    id: "friendly",
-    emoji: "🤗",
-    name: "Friendly and Supportive",
-    description:
-      "A warm companion who listens with empathy and offers gentle guidance",
-  },
-  {
-    id: "calm",
-    emoji: "🧘",
-    name: "Calm and Reflective",
-    description: "A mindful presence that creates space for self-discovery",
-  },
-  {
-    id: "motivational",
-    emoji: "⚡",
-    name: "Energetic and Motivational",
-    description: "An uplifting guide who helps you recognize your strengths",
-  },
-];
+import { PERSONALITIES } from "@/lib/personalities";
 
 export default function PersonalityOptions() {
   const { customEnabled, selectedPersona, setPersona } = usePersonality();
@@ -31,31 +9,41 @@ export default function PersonalityOptions() {
   if (!customEnabled) return null;
 
   return (
-    <div className="p-4 space-y-3 border-b">
-      <h3 className="text-sm font-medium mb-3">Choose Your Companion</h3>
+    <div className="p-4 space-y-3 border-b bg-gradient-to-b from-secondary/20 to-background">
+      <h3 className="text-base font-semibold mb-4 text-foreground">
+        Choose Your Companion
+      </h3>
 
       <RadioGroup value={selectedPersona} onValueChange={setPersona}>
-        {personalities.map((persona) => (
+        {PERSONALITIES.map((persona) => (
           <Card
             key={persona.id}
-            className={`cursor-pointer transition-all hover:border-primary ${
+            className={`cursor-pointer transition-all duration-200 hover:shadow-md hover:border-primary/60 ${
               selectedPersona === persona.id
-                ? "border-primary bg-primary/5"
-                : ""
+                ? "border-2 border-primary bg-primary/10 shadow-md"
+                : "border border-border hover:bg-primary/5"
             }`}
             onClick={() => setPersona(persona.id)}
           >
-            <div className="flex items-start gap-3 p-3">
-              <RadioGroupItem value={persona.id} id={persona.id} />
-              <div className="flex-1">
-                <label
-                  htmlFor={persona.id}
-                  className="flex items-center gap-2 cursor-pointer"
-                >
-                  <span className="text-xl">{persona.emoji}</span>
-                  <span className="font-medium text-sm">{persona.name}</span>
+            <div className="flex items-start gap-3 p-4">
+              <RadioGroupItem
+                value={persona.id}
+                id={persona.id}
+                className="mt-1"
+              />
+              <span className="text-3xl flex-shrink-0">{persona.emoji}</span>
+              <div className="flex-1 min-w-0">
+                <label htmlFor={persona.id} className="cursor-pointer block">
+                  <div className="flex flex-col gap-0.5 mb-2">
+                    <span className="font-bold text-base text-foreground">
+                      {persona.friendlyName}
+                    </span>
+                    <span className="text-xs font-medium text-primary">
+                      {persona.name}
+                    </span>
+                  </div>
                 </label>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {persona.description}
                 </p>
               </div>

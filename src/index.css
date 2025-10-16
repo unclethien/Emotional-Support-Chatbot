@@ -1,58 +1,60 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
-  }
+@theme {
+  /* 🌿 CALMING GREEN MEDICAL THEME - Inspired by healthcare apps */
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-  }
+  /* Base colors */
+  --color-background: #ffffff;
+  --color-foreground: #20302e;
+
+  /* Primary - Teal Green (Main brand color) */
+  --color-primary: #368b85;
+  --color-primary-foreground: #ffffff;
+
+  /* Secondary - Soft Mint */
+  --color-secondary: #f0f9f8;
+  --color-secondary-foreground: #2d4642;
+
+  /* Muted - Gentle Sage */
+  --color-muted: #f4f7f6;
+  --color-muted-foreground: #5c7873;
+
+  /* Accent - Light Green Tint */
+  --color-accent: #e8f3f1;
+  --color-accent-foreground: #2d4642;
+
+  /* Destructive */
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  /* Card */
+  --color-card: #ffffff;
+  --color-card-foreground: #20302e;
+
+  /* Popover */
+  --color-popover: #ffffff;
+  --color-popover-foreground: #20302e;
+
+  /* Borders */
+  --color-border: #dbe9e7;
+  --color-input: #e3eeec;
+  --color-ring: #368b85;
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Chart colors */
+  --color-chart-1: #40a89d;
+  --color-chart-2: #52c41a;
+  --color-chart-3: #36cfc9;
+  --color-chart-4: #2f9e8f;
+  --color-chart-5: #3ba89c;
 }
 
-@layer base {
-  * {
-    border-color: hsl(var(--border));
-  }
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-  }
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

@@ -4,12 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
+import { usePersonality } from "@/hooks/usePersonality";
+import { getPersonalityInfo } from "@/lib/personalities";
 
 interface MessageBubbleProps {
   message: Message;
 }
 
 export default function MessageBubble({ message }: MessageBubbleProps) {
+  const { selectedPersona } = usePersonality();
+  const currentPersonality = getPersonalityInfo(selectedPersona);
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = async () => {
@@ -22,11 +26,20 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
 
   return (
     <div
-      className={`flex items-start gap-3 mb-4 ${isUser ? "flex-row-reverse" : ""}`}
+      className={`flex items-start gap-3 mb-5 ${isUser ? "flex-row-reverse" : ""}`}
     >
       {/* Avatar */}
-      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center">
-        <span className="text-sm">{isUser ? "👤" : "🤖"}</span>
+      <div
+        className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-md ${
+          isUser
+            ? "bg-primary text-primary-foreground"
+            : "bg-white border-2 border-primary/20"
+        }`}
+        aria-hidden
+      >
+        <span className="text-lg">
+          {isUser ? "🙂" : currentPersonality.emoji}
+        </span>
       </div>
 
       {/* Message Content */}
@@ -34,20 +47,20 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
         className={`flex flex-col ${isUser ? "items-end" : "items-start"} max-w-[75%]`}
       >
         <Card
-          className={`px-4 py-3 ${
+          className={
             isUser
-              ? "bg-primary text-primary-foreground rounded-2xl rounded-tr-sm"
-              : "bg-muted rounded-2xl rounded-tl-sm"
-          }`}
+              ? "px-4 py-3 rounded-2xl rounded-tr-md bg-primary text-primary-foreground shadow-sm border-0"
+              : "px-4 py-3 rounded-2xl rounded-tl-md bg-white shadow-sm border border-border"
+          }
         >
-          <p className="text-sm whitespace-pre-wrap break-words">
+          <p className="text-[15px] leading-6 whitespace-pre-wrap break-words">
             {message.content}
           </p>
         </Card>
 
         {/* Timestamp and Actions */}
         <div
-          className={`flex items-center gap-2 mt-1 px-2 ${isUser ? "flex-row-reverse" : ""}`}
+          className={`flex items-center gap-2 mt-1 px-1 ${isUser ? "flex-row-reverse" : ""}`}
         >
           <span className="text-xs text-muted-foreground">
             {formatDistanceToNow(new Date(message.createdAt), {
@@ -59,8 +72,10 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="h-6 w-6"
+              className="h-6 w-6 cursor-pointer hover:bg-primary/10 transition-colors"
               onClick={copyToClipboard}
+              aria-label="Copy message"
+              title="Copy message"
             >
               {copied ? (
                 <Check className="h-3 w-3 text-green-500" />
