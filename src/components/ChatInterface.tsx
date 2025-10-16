@@ -215,8 +215,8 @@ export default function ChatInterface({ sessionId }: ChatInterfaceProps) {
             </Button>
           </form>
           <p className="text-xs text-muted-foreground mt-2 text-center">
-            AI responses may not always be accurate. This is not a replacement
-            for professional therapy.
+            Powered by Claude Sonnet 4.5 · AI responses may not always be
+            accurate · Not a replacement for professional therapy
           </p>
         </div>
       </div>

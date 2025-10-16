@@ -32,7 +32,7 @@ export const chat = action({
     }
 
     try {
-      // Primary attempt: openai/gpt-oss-120b via Groq provider
+      // Primary attempt: Claude Sonnet 4.5 via Google Vertex AI Global
       const primaryResponse = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
@@ -44,20 +44,25 @@ export const chat = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "openai/gpt-oss-120b",
-            provider: { order: ["groq"] },
+            model: "anthropic/claude-sonnet-4.5",
+            provider: {
+              order: ["google-vertex/global"],
+            },
             messages: [
               { role: "system", content: systemPrompt },
               ...args.messages,
             ],
             temperature: 0.7,
-            max_tokens: 2000,
+            max_tokens: 8000,
           }),
         }
       );
 
       if (!primaryResponse.ok) {
-        // Fallback: Same model via Baseten fp4 provider
+        // Fallback: Use Google Vertex AI (regional) provider
+        console.log(
+          "Google Vertex Global provider failed, trying regional fallback..."
+        );
         const fallbackResponse = await fetch(
           "https://openrouter.ai/api/v1/chat/completions",
           {
@@ -69,14 +74,16 @@ export const chat = action({
               "X-Title": "Emotional Support Chatbot",
             },
             body: JSON.stringify({
-              model: "openai/gpt-oss-120b",
-              provider: { order: ["baseten/fp4"] },
+              model: "anthropic/claude-sonnet-4.5",
+              provider: {
+                order: ["google-vertex"],
+              },
               messages: [
                 { role: "system", content: systemPrompt },
                 ...args.messages,
               ],
               temperature: 0.7,
-              max_tokens: 2000,
+              max_tokens: 8000,
             }),
           }
         );
@@ -91,7 +98,7 @@ export const chat = action({
           content: fb.choices?.[0]?.message?.content ?? "",
           inputTokens: fb.usage?.prompt_tokens ?? 0,
           outputTokens: fb.usage?.completion_tokens ?? 0,
-          cost: calculateCost(fb.usage),
+          cost: calculateClaudeCost(fb.usage),
         };
       }
 
@@ -100,7 +107,7 @@ export const chat = action({
         content: data.choices?.[0]?.message?.content ?? "",
         inputTokens: data.usage?.prompt_tokens ?? 0,
         outputTokens: data.usage?.completion_tokens ?? 0,
-        cost: calculateCost(data.usage),
+        cost: calculateClaudeCost(data.usage),
       };
     } catch (error) {
       console.error("OpenRouter API error:", error);
@@ -114,11 +121,10 @@ interface TokenUsage {
   completion_tokens?: number;
 }
 
-function calculateCost(usage: TokenUsage | undefined): number {
+function calculateClaudeCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Claude 4: $3 input / $15 output per 1M tokens
-  // Claude 3.5: $3 input / $15 output per 1M tokens
+  // Claude Sonnet 4.5 pricing: $3 input / $15 output per 1M tokens
   const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3;
   const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15;
   return inputCost + outputCost;
