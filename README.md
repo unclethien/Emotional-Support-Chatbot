@@ -1,11 +1,11 @@
 # 💬 MindMate
 
-A modern, AI-powered emotional support companion built with React, Claude Sonnet 4.5 (via OpenRouter), ShadCN UI, and Convex.
+A modern, AI-powered emotional support companion built with React, Claude 4.5 Sonnet (via OpenRouter), ShadCN UI, and Convex.
 
 ## ✨ Features
 
 - 🤖 **Multiple AI Personalities**: Choose from friendly, calm, or motivational companions
-- 💬 **Real-time Chat**: Seamless conversation with AI powered by Claude Sonnet 4.5
+- 💬 **Real-time Chat**: Seamless conversation with AI powered by Claude 4.5 Sonnet
 - 📊 **Usage Tracking**: Monitor token usage and costs per session
 - 💾 **Smart Session Management**: Auto-creates first session, then manual control
 - 🎨 **Beautiful UI**: Modern interface with Tailwind CSS and ShadCN components
@@ -87,8 +87,8 @@ A modern, AI-powered emotional support companion built with React, Claude Sonnet
 
 ### AI Models
 
-- **Primary**: `anthropic/claude-sonnet-4.5` via Google Vertex AI Global (`google-vertex/global`)
-- **Fallback**: Same model via Google Vertex AI Regional (`google-vertex`)
+- **Primary**: `anthropic/claude-4.5-sonnet` via Google Vertex AI (`google-vertex`)
+- **Fallback**: Same model via Google Vertex AI Global (`google-vertex/global`)
 - Intelligent routing prioritizes Google Cloud infrastructure for optimal performance
 - Up to 8,000 token responses for detailed conversations
 - Automatic provider fallback ensures high availability
@@ -233,7 +233,7 @@ Update `index.html` canonical URL before deploying.
 - **Frontend**: React 18 + TypeScript + Vite
 - **UI Framework**: Tailwind CSS v4 + ShadCN UI
 - **Backend**: Convex (Serverless + Real-time DB)
-- **AI**: Claude Sonnet 4.5 via OpenRouter
+- **AI**: Claude 4.5 Sonnet via OpenRouter
 - **Styling**: PostCSS with @tailwindcss/postcss
 - **State**: React Context API + localStorage
 

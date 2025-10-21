@@ -27,13 +27,13 @@ export const chat = action({
       SYSTEM_PROMPTS[args.persona as keyof typeof SYSTEM_PROMPTS] ??
       SYSTEM_PROMPTS.default;
 
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY as string | undefined;
     if (!apiKey) {
       throw new Error("OPENROUTER_API_KEY environment variable is not set");
     }
 
     try {
-      // Primary attempt: Claude Sonnet 4.5 via Google Vertex AI Global
+      // Primary attempt: Claude 4.5 Sonnet via Google Vertex AI
       const primaryResponse = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
@@ -45,9 +45,9 @@ export const chat = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "anthropic/claude-sonnet-4.5",
+            model: "anthropic/claude-4.5-sonnet",
             provider: {
-              order: ["google-vertex/global"],
+              order: ["google-vertex"],
             },
             messages: [
               { role: "system", content: systemPrompt },
@@ -60,9 +60,9 @@ export const chat = action({
       );
 
       if (!primaryResponse.ok) {
-        // Fallback: Use Google Vertex AI (regional) provider
+        // Fallback: Use Google Vertex AI Global provider
         console.log(
-          "Google Vertex Global provider failed, trying regional fallback..."
+          "Google Vertex AI provider failed, trying global fallback..."
         );
         const fallbackResponse = await fetch(
           "https://openrouter.ai/api/v1/chat/completions",
@@ -75,9 +75,9 @@ export const chat = action({
               "X-Title": "Emotional Support Chatbot",
             },
             body: JSON.stringify({
-              model: "anthropic/claude-sonnet-4.5",
+              model: "anthropic/claude-4.5-sonnet",
               provider: {
-                order: ["google-vertex"],
+                order: ["google-vertex/global"],
               },
               messages: [
                 { role: "system", content: systemPrompt },
@@ -94,12 +94,12 @@ export const chat = action({
           throw new Error(`OpenRouter API error: ${errorText}`);
         }
 
-        const fb = await fallbackResponse.json();
+        const fallbackData = await fallbackResponse.json();
         return {
-          content: fb.choices?.[0]?.message?.content ?? "",
-          inputTokens: fb.usage?.prompt_tokens ?? 0,
-          outputTokens: fb.usage?.completion_tokens ?? 0,
-          cost: calculateClaudeCost(fb.usage),
+          content: fallbackData.choices?.[0]?.message?.content ?? "",
+          inputTokens: fallbackData.usage?.prompt_tokens ?? 0,
+          outputTokens: fallbackData.usage?.completion_tokens ?? 0,
+          cost: calculateClaudeCost(fallbackData.usage),
         };
       }
 
@@ -125,8 +125,8 @@ interface TokenUsage {
 function calculateClaudeCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Claude Sonnet 4.5 pricing: $3 input / $15 output per 1M tokens
-  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3;
-  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15;
+  // Claude 4.5 Sonnet pricing: $3.00 input / $15.00 output per 1M tokens
+  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3.0;
+  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15.0;
   return inputCost + outputCost;
 }
