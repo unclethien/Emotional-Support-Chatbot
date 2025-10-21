@@ -33,8 +33,8 @@ export const chat = action({
     }
 
     try {
-      // Use Claude 4.5 Sonnet
-      const response = await fetch(
+      // Primary attempt: Claude 4.5 Sonnet via Google Vertex AI
+      const primaryResponse = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
           method: "POST",
@@ -46,6 +46,9 @@ export const chat = action({
           },
           body: JSON.stringify({
             model: "anthropic/claude-4.5-sonnet",
+            provider: {
+              order: ["google-vertex"],
+            },
             messages: [
               { role: "system", content: systemPrompt },
               ...args.messages,
@@ -56,12 +59,51 @@ export const chat = action({
         }
       );
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`OpenRouter API error: ${errorText}`);
+      if (!primaryResponse.ok) {
+        // Fallback: Use Google Vertex AI Global provider
+        console.log(
+          "Google Vertex AI provider failed, trying global fallback..."
+        );
+        const fallbackResponse = await fetch(
+          "https://openrouter.ai/api/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": "https://emotional-support-chatbot.com",
+              "X-Title": "Emotional Support Chatbot",
+            },
+            body: JSON.stringify({
+              model: "anthropic/claude-4.5-sonnet",
+              provider: {
+                order: ["google-vertex/global"],
+              },
+              messages: [
+                { role: "system", content: systemPrompt },
+                ...args.messages,
+              ],
+              temperature: 0.7,
+              max_tokens: 8000,
+            }),
+          }
+        );
+
+        if (!fallbackResponse.ok) {
+          const errorText = await fallbackResponse.text();
+          throw new Error(`OpenRouter API error: ${errorText}`);
+        }
+
+        const fallbackData = await fallbackResponse.json();
+        return {
+          content: fallbackData.choices?.[0]?.message?.content ?? "",
+          inputTokens: fallbackData.usage?.prompt_tokens ?? 0,
+          outputTokens: fallbackData.usage?.completion_tokens ?? 0,
+          cost: calculateClaudeCost(fallbackData.usage),
+        };
       }
 
-      const data = await response.json();
+      const data = await primaryResponse.json();
       return {
         content: data.choices?.[0]?.message?.content ?? "",
         inputTokens: data.usage?.prompt_tokens ?? 0,
