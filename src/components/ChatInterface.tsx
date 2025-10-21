@@ -129,7 +129,7 @@ export default function ChatInterface({
           >
             <Menu className="h-5 w-5" />
           </Button>
-          
+
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md text-2xl flex-shrink-0">
               {currentPersonality.emoji}
@@ -249,7 +249,7 @@ export default function ChatInterface({
             </Button>
           </form>
           <p className="text-xs text-muted-foreground mt-2 text-center">
-            Powered by Claude Sonnet 4.5 · Gentle guidance, not a substitute for
+            Powered by DeepSeek v3 · Gentle guidance, not a substitute for
             professional care
           </p>
         </div>

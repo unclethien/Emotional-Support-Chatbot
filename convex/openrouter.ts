@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import { action } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -22,7 +21,7 @@ export const chat = action({
       })
     ),
   },
-  handler: async (_ctx, args) => {
+  handler: async (ctx, args) => {
     const systemPrompt =
       SYSTEM_PROMPTS[args.persona as keyof typeof SYSTEM_PROMPTS] ??
       SYSTEM_PROMPTS.default;
@@ -33,7 +32,7 @@ export const chat = action({
     }
 
     try {
-      // Primary attempt: Claude Sonnet 4.5 via Google Vertex AI Global
+      // Primary attempt: DeepSeek Chat v3 via Baseten FP8
       const primaryResponse = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
@@ -45,9 +44,9 @@ export const chat = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "anthropic/claude-sonnet-4.5",
+            model: "deepseek/deepseek-chat-v3-0324",
             provider: {
-              order: ["google-vertex/global"],
+              order: ["baseten/fp8"],
             },
             messages: [
               { role: "system", content: systemPrompt },
@@ -60,9 +59,9 @@ export const chat = action({
       );
 
       if (!primaryResponse.ok) {
-        // Fallback: Use Google Vertex AI (regional) provider
+        // Fallback: Use Fireworks provider
         console.log(
-          "Google Vertex Global provider failed, trying regional fallback..."
+          "Baseten FP8 provider failed, trying Fireworks fallback..."
         );
         const fallbackResponse = await fetch(
           "https://openrouter.ai/api/v1/chat/completions",
@@ -75,9 +74,9 @@ export const chat = action({
               "X-Title": "Emotional Support Chatbot",
             },
             body: JSON.stringify({
-              model: "anthropic/claude-sonnet-4.5",
+              model: "deepseek/deepseek-chat-v3-0324",
               provider: {
-                order: ["google-vertex"],
+                order: ["fireworks"],
               },
               messages: [
                 { role: "system", content: systemPrompt },
@@ -99,7 +98,7 @@ export const chat = action({
           content: fb.choices?.[0]?.message?.content ?? "",
           inputTokens: fb.usage?.prompt_tokens ?? 0,
           outputTokens: fb.usage?.completion_tokens ?? 0,
-          cost: calculateClaudeCost(fb.usage),
+          cost: calculateDeepSeekCost(fb.usage),
         };
       }
 
@@ -108,7 +107,7 @@ export const chat = action({
         content: data.choices?.[0]?.message?.content ?? "",
         inputTokens: data.usage?.prompt_tokens ?? 0,
         outputTokens: data.usage?.completion_tokens ?? 0,
-        cost: calculateClaudeCost(data.usage),
+        cost: calculateDeepSeekCost(data.usage),
       };
     } catch (error) {
       console.error("OpenRouter API error:", error);
@@ -122,11 +121,11 @@ interface TokenUsage {
   completion_tokens?: number;
 }
 
-function calculateClaudeCost(usage: TokenUsage | undefined): number {
+function calculateDeepSeekCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Claude Sonnet 4.5 pricing: $3 input / $15 output per 1M tokens
-  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3;
-  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15;
+  // DeepSeek Chat v3 pricing: $0.27 input / $1.10 output per 1M tokens
+  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 0.27;
+  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 1.1;
   return inputCost + outputCost;
 }
