@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { action } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -21,12 +22,12 @@ export const chat = action({
       })
     ),
   },
-  handler: async (ctx, args) => {
+  handler: async (_ctx, args) => {
     const systemPrompt =
       SYSTEM_PROMPTS[args.persona as keyof typeof SYSTEM_PROMPTS] ??
       SYSTEM_PROMPTS.default;
 
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY as string | undefined;
     if (!apiKey) {
       throw new Error("OPENROUTER_API_KEY environment variable is not set");
     }
