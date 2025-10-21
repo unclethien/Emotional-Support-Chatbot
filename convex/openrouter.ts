@@ -125,7 +125,7 @@ interface TokenUsage {
 function calculateClaudeCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Claude 3.5 Sonnet pricing: $3.00 input / $15.00 output per 1M tokens
+  // Claude 4.5 Sonnet pricing: $3.00 input / $15.00 output per 1M tokens
   const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3.0;
   const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15.0;
   return inputCost + outputCost;
