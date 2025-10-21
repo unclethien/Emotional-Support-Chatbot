@@ -13,6 +13,7 @@ A modern, AI-powered emotional support companion built with React, Claude Sonnet
 - 📱 **Responsive Design**: Mobile-first, accessible UI with SEO optimization
 - ♿ **Accessibility**: ARIA labels, keyboard navigation, screen reader support
 
+
 ## 🚀 Quick Start
 
 ### Prerequisites
