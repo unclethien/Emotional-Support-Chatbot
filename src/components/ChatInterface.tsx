@@ -249,7 +249,7 @@ export default function ChatInterface({
             </Button>
           </form>
           <p className="text-xs text-muted-foreground mt-2 text-center">
-            Powered by DeepSeek v3 · Gentle guidance, not a substitute for
+            Powered by Claude 3.5 Sonnet · Gentle guidance, not a substitute for
             professional care
           </p>
         </div>
