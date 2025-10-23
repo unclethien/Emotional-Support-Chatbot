@@ -112,6 +112,7 @@ npx convex data clear --prod
 
 ## ✅ Deployment Checklist
 
+- [ ] Create `vercel.json` with rewrites for client-side routing
 - [ ] Set `VITE_CONVEX_URL=https://wary-horse-534.convex.cloud` in Vercel
 - [ ] Set `VITE_AUTH0_DOMAIN` in Vercel
 - [ ] Set `VITE_AUTH0_CLIENT_ID` in Vercel
