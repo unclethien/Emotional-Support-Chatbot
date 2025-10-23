@@ -13,7 +13,7 @@ import { Button } from "../components/ui/button";
 import { LogOut } from "lucide-react";
 
 export default function ChatPage() {
-  const { logout, user, isAuthenticated, isLoading } = useAuth0();
+  const { logout, user, isAuthenticated, isLoading, error } = useAuth0();
   const navigate = useNavigate();
   const [currentSessionId, setCurrentSessionId] =
     useState<Id<"sessions"> | null>(null);
@@ -22,6 +22,18 @@ export default function ChatPage() {
   const sessions = useQuery(api.chat.getSessions);
   const { selectedPersona } = usePersonality();
   const sidebarRef = useRef<SessionSidebarRef>(null);
+
+  // Log for debugging
+  useEffect(() => {
+    console.log("ChatPage Debug:", {
+      isLoading,
+      isAuthenticated,
+      user: user?.email,
+      error: error?.message,
+      sessionsLoaded: sessions !== undefined,
+      sessionsCount: sessions?.length,
+    });
+  }, [isLoading, isAuthenticated, user, error, sessions]);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -75,6 +87,22 @@ export default function ChatPage() {
 
   if (!isAuthenticated) {
     return null; // Will redirect in useEffect
+  }
+
+  // Show error if auth failed
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen p-4">
+        <div className="text-red-600 text-xl mb-4">Authentication Error</div>
+        <div className="text-gray-600 mb-4">{error.message}</div>
+        <button
+          onClick={() => navigate("/")}
+          className="px-4 py-2 bg-primary text-white rounded hover:bg-primary/90"
+        >
+          Return to Home
+        </button>
+      </div>
+    );
   }
 
   return (
