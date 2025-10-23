@@ -82,7 +82,7 @@ src/
 ```
 VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
 VITE_AUTH0_CLIENT_ID=your-client-id
-VITE_CONVEX_URL=your-convex-url
+VITE_CONVEX_URL=https://wary-horse-534.convex.cloud
 ```
 
 ### Backend (Convex)

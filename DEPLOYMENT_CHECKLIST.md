@@ -58,12 +58,12 @@ Add these three variables:
 | ---------------------- | -------------------------------------- | -------------------------------- |
 | `VITE_AUTH0_DOMAIN`    | `your-domain.us.auth0.com`             | Production, Preview, Development |
 | `VITE_AUTH0_CLIENT_ID` | `your-auth0-client-id`                 | Production, Preview, Development |
-| `VITE_CONVEX_URL`      | `https://your-convex-url.convex.cloud` | Production, Preview, Development |
+| `VITE_CONVEX_URL`      | `https://wary-horse-534.convex.cloud` | Production, Preview, Development |
 
 **Where to find these values:**
 
 - **Auth0 Domain & Client ID**: Auth0 Dashboard → Applications → Your Application
-- **Convex URL**: Convex Dashboard → Your Project → Settings
+- **Convex URL**: `https://wary-horse-534.convex.cloud` (your production deployment)
 
 After adding all variables, click **"Save"**.
 

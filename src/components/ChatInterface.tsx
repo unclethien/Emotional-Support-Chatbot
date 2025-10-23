@@ -4,12 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypingIndicator";
-import { Send, Menu } from "lucide-react";
+import { Send, Menu, LogOut } from "lucide-react";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { usePersonality } from "@/hooks/usePersonality";
 import { getPersonalityInfo } from "@/lib/personalities";
+import { useAuth0 } from "@auth0/auth0-react";
 
 interface ChatInterfaceProps {
   sessionId: Id<"sessions"> | null;
@@ -37,6 +38,15 @@ export default function ChatInterface({
 
   const { selectedPersona } = usePersonality();
   const currentPersonality = getPersonalityInfo(selectedPersona);
+  const { logout, user } = useAuth0();
+
+  const handleLogout = () => {
+    logout({
+      logoutParams: {
+        returnTo: window.location.origin,
+      },
+    });
+  };
 
   // Auto-scroll to newest message
   useEffect(() => {
@@ -142,6 +152,25 @@ export default function ChatInterface({
                 {currentPersonality.name}
               </p>
             </div>
+          </div>
+
+          {/* User Info & Logout */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="hidden sm:flex flex-col items-end min-w-0">
+              <span className="text-xs text-primary-foreground/80 truncate max-w-[150px]">
+                {user?.name || user?.email}
+              </span>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="flex-shrink-0 hover:bg-primary-foreground/10"
+              onClick={handleLogout}
+              aria-label="Sign out"
+              title="Sign out"
+            >
+              <LogOut className="h-5 w-5" />
+            </Button>
           </div>
         </div>
       </header>

@@ -13,6 +13,7 @@ Add these variables to your `.env.local` file (create it if it doesn't exist):
 ```bash
 VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
 VITE_AUTH0_CLIENT_ID=your-auth0-client-id
+VITE_CONVEX_URL=https://wary-horse-534.convex.cloud
 ```
 
 **Where to find these values:**
@@ -136,7 +137,7 @@ Add these environment variables in your Vercel project settings:
 ```
 VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
 VITE_AUTH0_CLIENT_ID=your-auth0-client-id
-VITE_CONVEX_URL=your-convex-deployment-url
+VITE_CONVEX_URL=https://wary-horse-534.convex.cloud
 ```
 
 After adding the variables, redeploy your app for the changes to take effect.

@@ -65,11 +65,11 @@ While you're in the Auth0 Dashboard:
 
 4. **Add these three variables**:
 
-   | Variable Name          | Value                     | Apply To                               |
-   | ---------------------- | ------------------------- | -------------------------------------- |
-   | `VITE_AUTH0_DOMAIN`    | `your-app.us.auth0.com`   | All (Production, Preview, Development) |
-   | `VITE_AUTH0_CLIENT_ID` | `your-client-id`          | All (Production, Preview, Development) |
-   | `VITE_CONVEX_URL`      | `https://...convex.cloud` | All (Production, Preview, Development) |
+   | Variable Name          | Value                                  | Apply To                               |
+   | ---------------------- | -------------------------------------- | -------------------------------------- |
+   | `VITE_AUTH0_DOMAIN`    | `your-app.us.auth0.com`                | All (Production, Preview, Development) |
+   | `VITE_AUTH0_CLIENT_ID` | `your-client-id`                       | All (Production, Preview, Development) |
+   | `VITE_CONVEX_URL`      | `https://wary-horse-534.convex.cloud` | All (Production, Preview, Development) |
 
 5. **Click "Save"** for each variable
 
