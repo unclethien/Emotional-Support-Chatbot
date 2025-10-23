@@ -4,7 +4,6 @@ import { Loader2 } from "lucide-react";
 import { Authenticated, AuthLoading } from "convex/react";
 import HomePage from "./pages/HomePage";
 import ChatPage from "./pages/ChatPage";
-import DebugPage from "./pages/DebugPage";
 
 function App() {
   return (
