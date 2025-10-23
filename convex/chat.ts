@@ -5,6 +5,17 @@ import { mutation, query } from "./_generated/server";
 export const getMessages = query({
   args: { sessionId: v.id("sessions") },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
+    // Verify the session belongs to the user
+    const session = await ctx.db.get(args.sessionId);
+    if (!session || session.userId !== identity.subject) {
+      throw new Error("Unauthorized");
+    }
+
     return await ctx.db
       .query("messages")
       .withIndex("by_session", (q) => q.eq("sessionId", args.sessionId))
@@ -19,7 +30,13 @@ export const createSession = mutation({
     persona: v.string(),
   },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
     const sessionId = await ctx.db.insert("sessions", {
+      userId: identity.subject,
       createdAt: Date.now(),
       persona: args.persona,
       updatedAt: Date.now(),
@@ -35,6 +52,17 @@ export const addUserMessage = mutation({
     content: v.string(),
   },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
+    // Verify the session belongs to the user
+    const session = await ctx.db.get(args.sessionId);
+    if (!session || session.userId !== identity.subject) {
+      throw new Error("Unauthorized");
+    }
+
     const messageId = await ctx.db.insert("messages", {
       sessionId: args.sessionId,
       role: "user",
@@ -61,6 +89,17 @@ export const addAssistantMessage = mutation({
     cost: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
+    // Verify the session belongs to the user
+    const session = await ctx.db.get(args.sessionId);
+    if (!session || session.userId !== identity.subject) {
+      throw new Error("Unauthorized");
+    }
+
     const messageId = await ctx.db.insert("messages", {
       sessionId: args.sessionId,
       role: "assistant",
@@ -80,13 +119,18 @@ export const addAssistantMessage = mutation({
   },
 });
 
-// Query: Get all sessions
+// Query: Get all sessions for the current user
 export const getSessions = query({
   args: {},
   handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      return [];
+    }
+
     const sessions = await ctx.db
       .query("sessions")
-      .withIndex("by_created_at")
+      .withIndex("by_user", (q) => q.eq("userId", identity.subject))
       .order("desc")
       .collect();
 
@@ -121,6 +165,17 @@ export const getSessions = query({
 export const deleteSession = mutation({
   args: { sessionId: v.id("sessions") },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
+    // Verify the session belongs to the user
+    const session = await ctx.db.get(args.sessionId);
+    if (!session || session.userId !== identity.subject) {
+      throw new Error("Unauthorized");
+    }
+
     // Delete all messages
     const messages = await ctx.db
       .query("messages")

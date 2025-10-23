@@ -3,10 +3,13 @@ import { v } from "convex/values";
 
 export default defineSchema({
   sessions: defineTable({
+    userId: v.string(),
     createdAt: v.number(),
     persona: v.string(),
     updatedAt: v.number(),
-  }).index("by_created_at", ["createdAt"]),
+  })
+    .index("by_user", ["userId", "createdAt"])
+    .index("by_created_at", ["createdAt"]),
 
   messages: defineTable({
     sessionId: v.id("sessions"),

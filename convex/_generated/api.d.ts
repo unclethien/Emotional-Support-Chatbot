@@ -13,7 +13,9 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
+import type * as auth from "../auth.js";
 import type * as chat from "../chat.js";
+import type * as http from "../http.js";
 import type * as openrouter from "../openrouter.js";
 import type * as stats from "../stats.js";
 
@@ -26,7 +28,9 @@ import type * as stats from "../stats.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
   chat: typeof chat;
+  http: typeof http;
   openrouter: typeof openrouter;
   stats: typeof stats;
 }>;
