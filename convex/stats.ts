@@ -60,7 +60,9 @@ export const getTodayStats = query({
       .filter((q) => q.gte(q.field("createdAt"), startOfDay.getTime()))
       .collect();
 
-    const messages = allMessages.filter((m) => sessionIds.includes(m.sessionId));
+    const messages = allMessages.filter((m) =>
+      sessionIds.includes(m.sessionId)
+    );
 
     const totalCost = messages.reduce((sum, m) => sum + (m.cost ?? 0), 0);
     const totalTokens = messages.reduce(
@@ -88,7 +90,9 @@ export const getAllTimeStats = query({
     const sessionIds = sessions.map((s) => s._id);
 
     const allMessages = await ctx.db.query("messages").collect();
-    const messages = allMessages.filter((m) => sessionIds.includes(m.sessionId));
+    const messages = allMessages.filter((m) =>
+      sessionIds.includes(m.sessionId)
+    );
 
     const totalCost = messages.reduce((sum, m) => sum + (m.cost ?? 0), 0);
     const sessionCount = sessions.length;

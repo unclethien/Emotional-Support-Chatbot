@@ -16,13 +16,13 @@ function App() {
         </AuthLoading>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route 
-            path="/chat" 
+          <Route
+            path="/chat"
             element={
               <Authenticated>
                 <ChatPage />
               </Authenticated>
-            } 
+            }
           />
         </Routes>
       </PersonalityProvider>

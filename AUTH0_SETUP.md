@@ -1,6 +1,7 @@
 # Auth0 Setup Guide
 
 ## Prerequisites
+
 You've completed step 3 from https://docs.convex.dev/auth/auth0
 
 ## Next Steps
@@ -15,6 +16,7 @@ VITE_AUTH0_CLIENT_ID=your-auth0-client-id
 ```
 
 **Where to find these values:**
+
 - Log into your Auth0 Dashboard: https://manage.auth0.com/
 - Go to Applications → Your Application
 - Copy the "Domain" and "Client ID" values
@@ -33,24 +35,28 @@ npx convex env set AUTH0_CLIENT_ID your-auth0-client-id
 In your Auth0 Application settings, add these URLs:
 
 **Allowed Callback URLs:**
+
 ```
 http://localhost:5173/chat,
 https://emotional-support-chatbot-eight.vercel.app/chat
 ```
 
 **Allowed Logout URLs:**
+
 ```
 http://localhost:5173,
 https://emotional-support-chatbot-eight.vercel.app
 ```
 
 **Allowed Web Origins:**
+
 ```
 http://localhost:5173,
 https://emotional-support-chatbot-eight.vercel.app
 ```
 
 **How to update in Auth0:**
+
 1. Go to https://manage.auth0.com/
 2. Navigate to Applications → Your Application
 3. Scroll to Application URIs section
@@ -79,15 +85,18 @@ npx convex dev
 ## What Changed?
 
 ### Schema Updates
+
 - Added `userId` field to sessions
 - Added `by_user` index for efficient user-specific queries
 
 ### Backend Updates
+
 - All mutations/queries now check authentication
 - Sessions are filtered by `userId`
 - Users can only access their own chat history
 
 ### Frontend Updates
+
 - Added Auth0 sign-in flow
 - Protected routes with authentication
 - Added sign-out button in the header
@@ -135,14 +144,17 @@ After adding the variables, redeploy your app for the changes to take effect.
 ## Troubleshooting
 
 **Error: "Not authenticated"**
+
 - Make sure you've set up the environment variables correctly
 - Check that Auth0 callback URLs are configured
 - Try clearing your browser cache and cookies
 
 **Error: "Unauthorized"**
+
 - This means you're trying to access another user's session
 - Make sure you're signed in with the correct account
 
 **Sessions not showing up**
+
 - Clear old data from the database (see step 4)
 - Make sure you've run `npx convex dev` to push schema changes

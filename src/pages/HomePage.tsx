@@ -36,7 +36,9 @@ export default function HomePage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <MessageCircle className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold text-gray-900">Emotional Support Chat</h1>
+            <h1 className="text-2xl font-bold text-gray-900">
+              Emotional Support Chat
+            </h1>
           </div>
         </div>
       </header>
@@ -51,13 +53,15 @@ export default function HomePage() {
             <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Your Personal
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
-                {" "}Emotional Support{" "}
+                {" "}
+                Emotional Support{" "}
               </span>
               Companion
             </h2>
             <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-              Get compassionate, judgment-free support anytime you need it. 
-              Our AI companion is here to listen, understand, and help you navigate life's challenges.
+              Get compassionate, judgment-free support anytime you need it. Our
+              AI companion is here to listen, understand, and help you navigate
+              life's challenges.
             </p>
           </div>
 
@@ -86,9 +90,12 @@ export default function HomePage() {
               <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
                 <Shield className="h-6 w-6 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">Private & Secure</h3>
+              <h3 className="text-xl font-semibold mb-3 text-gray-900">
+                Private & Secure
+              </h3>
               <p className="text-gray-600">
-                Your conversations are private and secure. Only you can access your chat history.
+                Your conversations are private and secure. Only you can access
+                your chat history.
               </p>
             </div>
 
@@ -96,9 +103,12 @@ export default function HomePage() {
               <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
                 <Sparkles className="h-6 w-6 text-purple-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">AI-Powered</h3>
+              <h3 className="text-xl font-semibold mb-3 text-gray-900">
+                AI-Powered
+              </h3>
               <p className="text-gray-600">
-                Advanced AI technology provides thoughtful, empathetic responses tailored to you.
+                Advanced AI technology provides thoughtful, empathetic responses
+                tailored to you.
               </p>
             </div>
 
@@ -106,9 +116,12 @@ export default function HomePage() {
               <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
                 <Heart className="h-6 w-6 text-pink-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">Always Available</h3>
+              <h3 className="text-xl font-semibold mb-3 text-gray-900">
+                Always Available
+              </h3>
               <p className="text-gray-600">
-                Get support whenever you need it, 24/7. No appointments, no waiting.
+                Get support whenever you need it, 24/7. No appointments, no
+                waiting.
               </p>
             </div>
           </div>

@@ -5,16 +5,19 @@
 ### Step 1: Copy These URLs
 
 #### Allowed Callback URLs:
+
 ```
 http://localhost:5173/chat,https://emotional-support-chatbot-eight.vercel.app/chat
 ```
 
 #### Allowed Logout URLs:
+
 ```
 http://localhost:5173,https://emotional-support-chatbot-eight.vercel.app
 ```
 
 #### Allowed Web Origins:
+
 ```
 http://localhost:5173,https://emotional-support-chatbot-eight.vercel.app
 ```
@@ -47,7 +50,6 @@ While you're in the Auth0 Dashboard:
 
 1. Scroll to the top of the same page
 2. Copy these values:
-
    - **Domain**: (something like `your-app.us.auth0.com`)
    - **Client ID**: (a long string of letters and numbers)
 
@@ -63,11 +65,11 @@ While you're in the Auth0 Dashboard:
 
 4. **Add these three variables**:
 
-   | Variable Name | Value | Apply To |
-   |---------------|-------|----------|
-   | `VITE_AUTH0_DOMAIN` | `your-app.us.auth0.com` | All (Production, Preview, Development) |
-   | `VITE_AUTH0_CLIENT_ID` | `your-client-id` | All (Production, Preview, Development) |
-   | `VITE_CONVEX_URL` | `https://...convex.cloud` | All (Production, Preview, Development) |
+   | Variable Name          | Value                     | Apply To                               |
+   | ---------------------- | ------------------------- | -------------------------------------- |
+   | `VITE_AUTH0_DOMAIN`    | `your-app.us.auth0.com`   | All (Production, Preview, Development) |
+   | `VITE_AUTH0_CLIENT_ID` | `your-client-id`          | All (Production, Preview, Development) |
+   | `VITE_CONVEX_URL`      | `https://...convex.cloud` | All (Production, Preview, Development) |
 
 5. **Click "Save"** for each variable
 
@@ -88,6 +90,7 @@ After saving environment variables in Vercel:
 ## ✅ You're Done!
 
 Now test it:
+
 1. Visit: https://emotional-support-chatbot-eight.vercel.app/
 2. Click "Start Chatting"
 3. Sign in with Auth0
@@ -97,9 +100,9 @@ Now test it:
 
 ## 📝 Summary of URLs
 
-| Purpose | Development | Production |
-|---------|-------------|------------|
-| **Homepage** | http://localhost:5173 | https://emotional-support-chatbot-eight.vercel.app |
-| **Chat** | http://localhost:5173/chat | https://emotional-support-chatbot-eight.vercel.app/chat |
+| Purpose      | Development                | Production                                              |
+| ------------ | -------------------------- | ------------------------------------------------------- |
+| **Homepage** | http://localhost:5173      | https://emotional-support-chatbot-eight.vercel.app      |
+| **Chat**     | http://localhost:5173/chat | https://emotional-support-chatbot-eight.vercel.app/chat |
 | **Callback** | http://localhost:5173/chat | https://emotional-support-chatbot-eight.vercel.app/chat |
-| **Logout** | http://localhost:5173 | https://emotional-support-chatbot-eight.vercel.app |
+| **Logout**   | http://localhost:5173      | https://emotional-support-chatbot-eight.vercel.app      |

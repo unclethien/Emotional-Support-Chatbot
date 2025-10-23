@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import SessionSidebar, { type SessionSidebarRef } from "../components/SessionSidebar";
+import SessionSidebar, {
+  type SessionSidebarRef,
+} from "../components/SessionSidebar";
 import ChatInterface from "../components/ChatInterface";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
@@ -56,10 +58,10 @@ export default function ChatPage() {
   };
 
   const handleLogout = () => {
-    logout({ 
-      logoutParams: { 
-        returnTo: window.location.origin 
-      } 
+    logout({
+      logoutParams: {
+        returnTo: window.location.origin,
+      },
     });
   };
 
@@ -88,14 +90,11 @@ export default function ChatPage() {
         <div className="border-b bg-white p-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">
-              Signed in as <span className="font-medium">{user?.name || user?.email}</span>
+              Signed in as{" "}
+              <span className="font-medium">{user?.name || user?.email}</span>
             </span>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleLogout}
-          >
+          <Button variant="outline" size="sm" onClick={handleLogout}>
             <LogOut className="h-4 w-4 mr-2" />
             Sign Out
           </Button>

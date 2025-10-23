@@ -1,6 +1,7 @@
 # Deployment Checklist for Vercel
 
 ## Your Production URL
+
 https://emotional-support-chatbot-eight.vercel.app/
 
 ---
@@ -15,24 +16,28 @@ Navigate to: **Applications → Your Application → Settings**
 #### Update the following fields:
 
 **Allowed Callback URLs:**
+
 ```
 http://localhost:5173/chat,
 https://emotional-support-chatbot-eight.vercel.app/chat
 ```
 
 **Allowed Logout URLs:**
+
 ```
 http://localhost:5173,
 https://emotional-support-chatbot-eight.vercel.app
 ```
 
 **Allowed Web Origins:**
+
 ```
 http://localhost:5173,
 https://emotional-support-chatbot-eight.vercel.app
 ```
 
 **Allowed Origins (CORS):**
+
 ```
 http://localhost:5173,
 https://emotional-support-chatbot-eight.vercel.app
@@ -49,13 +54,14 @@ Navigate to: **Your Project → Settings → Environment Variables**
 
 Add these three variables:
 
-| Name | Value | Environment |
-|------|-------|-------------|
-| `VITE_AUTH0_DOMAIN` | `your-domain.us.auth0.com` | Production, Preview, Development |
-| `VITE_AUTH0_CLIENT_ID` | `your-auth0-client-id` | Production, Preview, Development |
-| `VITE_CONVEX_URL` | `https://your-convex-url.convex.cloud` | Production, Preview, Development |
+| Name                   | Value                                  | Environment                      |
+| ---------------------- | -------------------------------------- | -------------------------------- |
+| `VITE_AUTH0_DOMAIN`    | `your-domain.us.auth0.com`             | Production, Preview, Development |
+| `VITE_AUTH0_CLIENT_ID` | `your-auth0-client-id`                 | Production, Preview, Development |
+| `VITE_CONVEX_URL`      | `https://your-convex-url.convex.cloud` | Production, Preview, Development |
 
 **Where to find these values:**
+
 - **Auth0 Domain & Client ID**: Auth0 Dashboard → Applications → Your Application
 - **Convex URL**: Convex Dashboard → Your Project → Settings
 
@@ -83,12 +89,14 @@ npx convex env set AUTH0_CLIENT_ID your-auth0-client-id --prod
 After setting up environment variables, you need to redeploy:
 
 **Option A: Via Vercel Dashboard**
+
 1. Go to your project on Vercel
 2. Click "Deployments" tab
 3. Click the "..." menu on the latest deployment
 4. Click "Redeploy"
 
 **Option B: Via Git Push**
+
 ```bash
 git add .
 git commit -m "Configure Auth0 for production"
@@ -113,21 +121,25 @@ Vercel will automatically redeploy.
 ## Troubleshooting
 
 ### ❌ "Callback URL mismatch" error
+
 - Double-check the callback URLs in Auth0 match exactly (including `/chat`)
 - Make sure there are no trailing slashes
 - Verify you clicked "Save Changes" in Auth0
 
 ### ❌ "Not authenticated" errors
+
 - Verify environment variables are set in Vercel
 - Check that Convex environment variables are set for production
 - Clear browser cache and try again
 
 ### ❌ Blank page or build errors
+
 - Check Vercel deployment logs for errors
 - Verify all environment variables start with `VITE_` (for frontend)
 - Make sure Node.js version is compatible (18.x or higher)
 
 ### ❌ CORS errors
+
 - Add your Vercel URL to "Allowed Origins (CORS)" in Auth0
 - Clear browser cache
 - Try in incognito mode
@@ -137,11 +149,13 @@ Vercel will automatically redeploy.
 ## Quick Reference
 
 ### Development
+
 - **Local URL**: http://localhost:5173
 - **Start dev**: `npm run dev`
 - **Convex dev**: `npx convex dev`
 
 ### Production
+
 - **Production URL**: https://emotional-support-chatbot-eight.vercel.app
 - **Deploy**: Push to main branch or click "Redeploy" in Vercel
 - **Convex prod**: `npx convex deploy --prod`

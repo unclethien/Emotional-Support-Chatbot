@@ -8,7 +8,7 @@ import App from "./App.tsx";
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
 
-function AuthWrapper() {
+export function AuthWrapper() {
   const { isLoading } = useAuth0();
 
   if (isLoading) {

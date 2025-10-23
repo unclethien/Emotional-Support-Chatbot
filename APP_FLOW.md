@@ -3,6 +3,7 @@
 ## Route Structure
 
 ### `/` - Homepage (Public)
+
 - **Access**: Public, anyone can visit
 - **Purpose**: Landing page with app information and authentication
 - **Components**:
@@ -15,6 +16,7 @@
   - After successful login → Redirect to `/chat`
 
 ### `/chat` - Chat Interface (Protected)
+
 - **Access**: Protected, requires authentication
 - **Purpose**: Main chat application
 - **Components**:
@@ -76,6 +78,7 @@ src/
 ## Environment Variables Required
 
 ### Frontend (.env.local)
+
 ```
 VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
 VITE_AUTH0_CLIENT_ID=your-client-id
@@ -83,6 +86,7 @@ VITE_CONVEX_URL=your-convex-url
 ```
 
 ### Backend (Convex)
+
 ```
 AUTH0_DOMAIN=your-domain.us.auth0.com
 AUTH0_CLIENT_ID=your-client-id
@@ -91,14 +95,17 @@ AUTH0_CLIENT_ID=your-client-id
 ## Auth0 Configuration
 
 **Callback URLs:**
+
 - `http://localhost:5173/chat` (development)
 - `https://emotional-support-chatbot-eight.vercel.app/chat` (production)
 
 **Logout URLs:**
+
 - `http://localhost:5173` (development)
 - `https://emotional-support-chatbot-eight.vercel.app` (production)
 
 **Web Origins:**
+
 - `http://localhost:5173` (development)
 - `https://emotional-support-chatbot-eight.vercel.app` (production)
 
@@ -107,6 +114,7 @@ AUTH0_CLIENT_ID=your-client-id
 **Production URL:** https://emotional-support-chatbot-eight.vercel.app/
 
 ### Required Environment Variables on Vercel:
+
 - `VITE_AUTH0_DOMAIN`
 - `VITE_AUTH0_CLIENT_ID`
 - `VITE_CONVEX_URL`

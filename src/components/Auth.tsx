@@ -16,7 +16,7 @@ export function SignIn() {
             Sign in to access your personal AI companion
           </p>
         </div>
-        
+
         <div className="space-y-4">
           <Button
             onClick={() => loginWithRedirect()}
