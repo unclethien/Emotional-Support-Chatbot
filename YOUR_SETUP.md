@@ -3,6 +3,7 @@
 ## 🔗 Your URLs
 
 ### Production
+
 - **Website**: https://emotional-support-chatbot-eight.vercel.app/
 - **Convex**: https://wary-horse-534.convex.cloud
 - **Deployment**: wary-horse-534
@@ -12,6 +13,7 @@
 ## 📋 Environment Variables
 
 ### Local Development (.env.local)
+
 ```bash
 # Auth0 Configuration
 VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
@@ -23,16 +25,19 @@ CONVEX_DEPLOYMENT=wary-horse-534
 ```
 
 ### Vercel (Production)
+
 Add these in Vercel Dashboard → Settings → Environment Variables:
 
-| Variable Name | Value |
-|--------------|-------|
-| `VITE_AUTH0_DOMAIN` | `your-domain.us.auth0.com` |
-| `VITE_AUTH0_CLIENT_ID` | `your-client-id` |
-| `VITE_CONVEX_URL` | `https://wary-horse-534.convex.cloud` |
+| Variable Name          | Value                                 |
+| ---------------------- | ------------------------------------- |
+| `VITE_AUTH0_DOMAIN`    | `your-domain.us.auth0.com`            |
+| `VITE_AUTH0_CLIENT_ID` | `your-client-id`                      |
+| `VITE_CONVEX_URL`      | `https://wary-horse-534.convex.cloud` |
 
 ### Convex (Backend)
+
 Set these with:
+
 ```bash
 npx convex env set AUTH0_DOMAIN your-domain.us.auth0.com --prod
 npx convex env set AUTH0_CLIENT_ID your-client-id --prod
@@ -45,16 +50,19 @@ npx convex env set AUTH0_CLIENT_ID your-client-id --prod
 In Auth0 Dashboard (https://manage.auth0.com/):
 
 ### Allowed Callback URLs:
+
 ```
 http://localhost:5173/chat,https://emotional-support-chatbot-eight.vercel.app/chat
 ```
 
 ### Allowed Logout URLs:
+
 ```
 http://localhost:5173,https://emotional-support-chatbot-eight.vercel.app
 ```
 
 ### Allowed Web Origins:
+
 ```
 http://localhost:5173,https://emotional-support-chatbot-eight.vercel.app
 ```
@@ -64,6 +72,7 @@ http://localhost:5173,https://emotional-support-chatbot-eight.vercel.app
 ## 🚀 Quick Commands
 
 ### Development
+
 ```bash
 # Start frontend
 npm run dev
@@ -73,6 +82,7 @@ npx convex dev
 ```
 
 ### Production Deploy
+
 ```bash
 # Deploy Convex to production
 npx convex deploy --prod
@@ -82,6 +92,7 @@ git push
 ```
 
 ### Clear Data
+
 ```bash
 # Clear development data
 npx convex data clear

@@ -18,29 +18,25 @@ Navigate to: **Applications → Your Application → Settings**
 **Allowed Callback URLs:**
 
 ```
-http://localhost:5173/chat,
-https://emotional-support-chatbot-eight.vercel.app/chat
+http://localhost:5173/chat, https://emotional-support-chatbot-eight.vercel.app/chat
 ```
 
 **Allowed Logout URLs:**
 
 ```
-http://localhost:5173,
-https://emotional-support-chatbot-eight.vercel.app
+http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ```
 
 **Allowed Web Origins:**
 
 ```
-http://localhost:5173,
-https://emotional-support-chatbot-eight.vercel.app
+http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ```
 
 **Allowed Origins (CORS):**
 
 ```
-http://localhost:5173,
-https://emotional-support-chatbot-eight.vercel.app
+http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ```
 
 Click **"Save Changes"** at the bottom.
@@ -54,10 +50,10 @@ Navigate to: **Your Project → Settings → Environment Variables**
 
 Add these three variables:
 
-| Name                   | Value                                  | Environment                      |
-| ---------------------- | -------------------------------------- | -------------------------------- |
-| `VITE_AUTH0_DOMAIN`    | `your-domain.us.auth0.com`             | Production, Preview, Development |
-| `VITE_AUTH0_CLIENT_ID` | `your-auth0-client-id`                 | Production, Preview, Development |
+| Name                   | Value                                 | Environment                      |
+| ---------------------- | ------------------------------------- | -------------------------------- |
+| `VITE_AUTH0_DOMAIN`    | `your-domain.us.auth0.com`            | Production, Preview, Development |
+| `VITE_AUTH0_CLIENT_ID` | `your-auth0-client-id`                | Production, Preview, Development |
 | `VITE_CONVEX_URL`      | `https://wary-horse-534.convex.cloud` | Production, Preview, Development |
 
 **Where to find these values:**
@@ -86,7 +82,20 @@ npx convex env set AUTH0_CLIENT_ID your-auth0-client-id --prod
 
 ### 4. Redeploy on Vercel
 
-After setting up environment variables, you need to redeploy:
+**IMPORTANT**: Make sure you have `vercel.json` in your repository root:
+```json
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+```
+This file tells Vercel to serve `index.html` for all routes, enabling client-side routing with React Router.
+
+After setting up environment variables and ensuring `vercel.json` exists, you need to redeploy:
 
 **Option A: Via Vercel Dashboard**
 
