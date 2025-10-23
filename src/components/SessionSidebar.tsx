@@ -5,13 +5,13 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import PersonalityToggle from "./PersonalityToggle";
 import PersonalityOptions from "./PersonalityOptions";
-import ModelUsageSection from "./ModelUsageSection";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, LogOut } from "lucide-react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { formatDistanceToNow } from "date-fns";
 import { forwardRef, useImperativeHandle, useState } from "react";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export type SessionSidebarRef = {
   openMobileMenu: () => void;
@@ -21,11 +21,10 @@ interface SessionSidebarProps {
   currentSessionId: Id<"sessions"> | null;
   onNewSession: () => void;
   onLoadSession: (sessionId: Id<"sessions">) => void;
-  onClearSession: () => void;
 }
 
 const SessionSidebar = forwardRef<SessionSidebarRef, SessionSidebarProps>(
-  ({ currentSessionId, onNewSession, onLoadSession, onClearSession }, ref) => {
+  ({ currentSessionId, onNewSession, onLoadSession }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
 
     useImperativeHandle(ref, () => ({
@@ -43,7 +42,6 @@ const SessionSidebar = forwardRef<SessionSidebarRef, SessionSidebarProps>(
             currentSessionId={currentSessionId}
             onNewSession={onNewSession}
             onLoadSession={onLoadSession}
-            onClearSession={onClearSession}
           />
         </div>
 
@@ -54,7 +52,6 @@ const SessionSidebar = forwardRef<SessionSidebarRef, SessionSidebarProps>(
               currentSessionId={currentSessionId}
               onNewSession={onNewSession}
               onLoadSession={onLoadSession}
-              onClearSession={onClearSession}
             />
           </SheetContent>
         </Sheet>
@@ -71,10 +68,18 @@ function SidebarContent({
   currentSessionId,
   onNewSession,
   onLoadSession,
-  onClearSession,
 }: SessionSidebarProps) {
   const sessions = useQuery(api.chat.getSessions);
   const deleteSession = useMutation(api.chat.deleteSession);
+  const { logout, user } = useAuth0();
+
+  const handleLogout = () => {
+    logout({
+      logoutParams: {
+        returnTo: window.location.origin,
+      },
+    });
+  };
 
   const handleDeleteSession = async (
     sessionId: Id<"sessions">,
@@ -83,9 +88,6 @@ function SidebarContent({
     e.stopPropagation();
     if (confirm("Are you sure you want to delete this session?")) {
       await deleteSession({ sessionId });
-      if (sessionId === currentSessionId) {
-        onClearSession();
-      }
     }
   };
 
@@ -113,9 +115,6 @@ function SidebarContent({
 
           {/* Personality Options (conditional) */}
           <PersonalityOptions />
-
-          {/* Model Usage Accordion */}
-          <ModelUsageSection currentSessionId={currentSessionId} />
 
           {/* Session History */}
           <div className="border-t">
@@ -158,9 +157,6 @@ function SidebarContent({
                       </p>
                       <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                         <span>{session.messageCount} messages</span>
-                        <Badge variant="secondary" className="text-xs">
-                          ${session.totalCost.toFixed(4)}
-                        </Badge>
                       </div>
                     </div>
                     <Button
@@ -186,14 +182,20 @@ function SidebarContent({
       </ScrollArea>
 
       {/* Footer - Fixed at bottom */}
-      <div className="flex-shrink-0 p-4 border-t bg-background">
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={onClearSession}
-          disabled={!currentSessionId}
-        >
-          Clear Current Session
+      <div className="flex-shrink-0 p-4 border-t bg-background space-y-2">
+        <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/30">
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium truncate">
+              {user?.name || "User"}
+            </p>
+            <p className="text-xs text-muted-foreground truncate">
+              {user?.email}
+            </p>
+          </div>
+        </div>
+        <Button variant="outline" className="w-full" onClick={handleLogout}>
+          <LogOut className="w-4 h-4 mr-2" />
+          Sign Out
         </Button>
       </div>
     </div>

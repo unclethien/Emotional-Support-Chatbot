@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
 
 // Query: Get all messages for a session
 export const getMessages = query({
@@ -75,6 +76,11 @@ export const addUserMessage = mutation({
       updatedAt: Date.now(),
     });
 
+    // Update session analytics
+    await ctx.scheduler.runAfter(0, internal.analytics.updateSessionAnalytics, {
+      sessionId: args.sessionId,
+    });
+
     return messageId;
   },
 });
@@ -113,6 +119,11 @@ export const addAssistantMessage = mutation({
     // Update session timestamp
     await ctx.db.patch(args.sessionId, {
       updatedAt: Date.now(),
+    });
+
+    // Update session analytics
+    await ctx.scheduler.runAfter(0, internal.analytics.updateSessionAnalytics, {
+      sessionId: args.sessionId,
     });
 
     return messageId;

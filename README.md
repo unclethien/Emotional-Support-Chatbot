@@ -4,26 +4,38 @@ A modern, AI-powered emotional support companion built with React, Claude 4.5 So
 
 ## ✨ Features
 
-- 🤖 **Multiple AI Personalities**: Choose from friendly, calm, or motivational companions
-- 💬 **Real-time Chat**: Seamless conversation with AI powered by Claude 4.5 Sonnet
-- 📊 **Usage Tracking**: Monitor token usage and costs per session
-- 💾 **Smart Session Management**: Auto-creates first session, then manual control
-- 🎨 **Beautiful UI**: Modern interface with Tailwind CSS and ShadCN components
-- 🌙 **Dark Mode**: Toggle between light and dark themes
-- 📱 **Responsive Design**: Mobile-first, accessible UI with SEO optimization
-- ♿ **Accessibility**: ARIA labels, keyboard navigation, screen reader support
+### Chat Experience
 
+- 🤖 **Multiple AI Personalities**: Choose from 4 unique companions (Ello, Sunny, Luma, Vee)
+- 💬 **Real-time Chat**: Powered by Claude 4.5 Sonnet via Google Vertex AI
+- 💾 **Smart Session Management**: Auto-creates first session, manual control for additional chats
+- 🎨 **Beautiful UI**: Modern, accessible interface with Tailwind CSS v4 and ShadCN components
+
+### Admin Dashboard
+
+- 📊 **Analytics**: Session analytics, engagement tracking, sentiment analysis
+- 👥 **User Management**: Search, filter, and export user data to CSV
+- 🔐 **Admin Roles**: Promote/demote users with visual role management
+- 📈 **Insights**: Real-time metrics, persona distribution, user engagement scores
+
+### Technical Features
+
+- 🔒 **Secure Authentication**: Auth0 integration with role-based access control
+- 📱 **Responsive Design**: Mobile-first with iOS safe-area support
+- ♿ **Accessibility**: ARIA labels, keyboard navigation, screen reader friendly
+- ⚡ **Real-time Updates**: Convex-powered live data synchronization
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
 - Node.js 18+ installed
-- OpenRouter API key ([Get one here](https://openrouter.ai/keys))
+- [OpenRouter API key](https://openrouter.ai/keys)
+- [Auth0 account](https://auth0.com/) (free tier works)
 
-### Installation & Setup
+### Installation
 
-1. **Clone and install dependencies**
+1. **Clone and install**
 
    ```bash
    git clone <your-repo-url>
@@ -31,7 +43,7 @@ A modern, AI-powered emotional support companion built with React, Claude 4.5 So
    npm install
    ```
 
-2. **Initialize Convex backend**
+2. **Initialize Convex**
 
    ```bash
    npx convex dev
@@ -39,82 +51,83 @@ A modern, AI-powered emotional support companion built with React, Claude 4.5 So
 
    This creates `.env.local` with your Convex URL. Keep this terminal running.
 
-3. **Add OpenRouter API Key** (Required!)
+3. **Configure Auth0**
+
+   Create an Auth0 application and add these to `.env.local`:
 
    ```bash
-   # Set via CLI (recommended)
+   VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
+   VITE_AUTH0_CLIENT_ID=your-client-id
+   ```
+
+   In Auth0 Dashboard, set these URLs:
+   - **Allowed Callback URLs**: `http://localhost:5173/chat`
+   - **Allowed Logout URLs**: `http://localhost:5173`
+   - **Allowed Web Origins**: `http://localhost:5173`
+
+   📖 See [AUTH0_SETUP.md](./AUTH0_SETUP.md) for detailed instructions.
+
+4. **Add OpenRouter API Key**
+
+   ```bash
    npx convex env set OPENROUTER_API_KEY "sk-or-v1-YOUR-KEY-HERE"
-
-   # Or via Convex Dashboard:
-   # 1. Visit https://dashboard.convex.dev
-   # 2. Go to Settings → Environment Variables
-   # 3. Add: OPENROUTER_API_KEY = your-key-here
    ```
 
-4. **Start development servers**
+5. **Start development**
 
    ```bash
-   # Option 1: One-command start (recommended)
    ./start-dev.sh
-
-   # Option 2: Run separately in two terminals
-   # Terminal 1:
-   npm run convex
-
-   # Terminal 2:
-   npm run dev
+   # Or run separately:
+   # Terminal 1: npm run convex
+   # Terminal 2: npm run dev
    ```
 
-5. **Open the app**
+6. **Open the app**
 
    Visit **http://localhost:5173**
 
-### First Time Usage
+### Become an Admin (Optional)
 
-1. App auto-creates your first chat session
-2. Start typing immediately - no setup needed!
-3. Toggle "Custom Personalities" to choose AI persona
-4. Click "New Chat" to start additional conversations
-5. View usage stats in "💰 Model Usage & Costs"
+To access the admin dashboard:
+
+1. Login to the app first (creates your user record)
+2. Open Convex Dashboard: `npx convex dashboard`
+3. Navigate to **Data** → **users** table
+4. Edit your user and change `role` to `"admin"`
+5. Refresh the app and click the Dashboard icon (📊)
+
+📖 Full guide: [QUICK_ADMIN_SETUP.md](./QUICK_ADMIN_SETUP.md)
 
 ## 📖 How It Works
 
-### Session Management
+### AI Personalities
 
-- **First-time users**: Automatically creates an empty session
-- **Returning users**: Input disabled until you click "New Chat" or load existing session
-- **Smart behavior**: Never clutters with unwanted sessions
+Choose from 4 distinct companions, each with unique characteristics:
 
-### AI Models
-
-- **Primary**: `anthropic/claude-4.5-sonnet` via Google Vertex AI (`google-vertex`)
-- **Fallback**: Same model via Google Vertex AI Global (`google-vertex/global`)
-- Intelligent routing prioritizes Google Cloud infrastructure for optimal performance
-- Up to 8,000 token responses for detailed conversations
-- Automatic provider fallback ensures high availability
-
-### Personality System
-
-Choose from 4 distinct AI companions, each with their own name and personality:
-
-- 🧠 **Ello** (Default) - Balanced, thoughtful guide with emotional logic
+- 🧠 **Ello** (Default) - Balanced, thoughtful guide with emotional intelligence
 - ☀️ **Sunny** (Friendly) - Warm, empathetic companion like a trusted friend
-- 🌿 **Luma** (Calm) - Mindful, peaceful presence for reflection
+- 🌿 **Luma** (Calm) - Mindful, peaceful presence for quiet reflection
 - 🔥 **Vee** (Motivational) - Uplifting, energetic coach who celebrates your strengths
 
-Each personality introduces themselves by name and maintains consistent character throughout conversations. See [PERSONALITY_NAMES.md](./PERSONALITY_NAMES.md) for details.
+### AI Infrastructure
 
-### Provider Infrastructure
+- **Model**: Claude 4.5 Sonnet via OpenRouter
+- **Provider**: Google Vertex AI (primary) with automatic fallback
+- **Context**: Up to 8,000 tokens for detailed conversations
+- **Routing**: Intelligent provider selection for optimal performance
 
-**Google Vertex AI Integration**:
+### Admin Dashboard
 
-- **Primary Provider**: `google-vertex/global` - Google Cloud's global routing endpoint
-- **Fallback Provider**: `google-vertex` - Regional endpoint for redundancy
-- **Benefits**:
-  - Low latency with Google Cloud infrastructure
-  - High availability with automatic failover
-  - Enterprise-grade reliability and performance
-  - Seamless provider switching on failures
+Access comprehensive analytics and management tools:
+
+| Route                  | Description                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `/dashboard`           | Overview with KPIs and real-time metrics                 |
+| `/dashboard/users`     | User management with search, filter, CSV export          |
+| `/dashboard/analytics` | Session analytics, engagement scores, sentiment analysis |
+| `/dashboard/admin`     | Admin role management (promote/demote users)             |
+| `/dashboard/insights`  | Deep analytics, persona distribution, trends             |
+| `/dashboard/settings`  | System configuration and feature toggles                 |
 
 ## 🛠️ Development
 
@@ -122,63 +135,54 @@ Each personality introduces themselves by name and maintains consistent characte
 
 ```
 src/
-├── components/       # React components
-│   ├── ui/          # ShadCN UI primitives
+├── components/          # React components
+│   ├── ui/             # ShadCN UI primitives
+│   ├── dashboard/      # Admin dashboard components
 │   ├── ChatInterface.tsx
-│   ├── SessionSidebar.tsx
-│   └── ...
-├── contexts/        # React Context for state
-├── hooks/          # Custom React hooks
-└── types/          # TypeScript interfaces
+│   └── SessionSidebar.tsx
+├── pages/              # Route pages
+│   ├── ChatPage.tsx
+│   └── dashboard/      # Admin pages
+├── hooks/              # Custom React hooks
+├── lib/                # Utilities & helpers
+└── types/              # TypeScript definitions
 
 convex/
-├── chat.ts         # Session & message mutations
-├── openrouter.ts   # AI chat action
-├── stats.ts        # Usage tracking queries
-└── schema.ts       # Database schema
+├── chat.ts            # Chat sessions & messages
+├── users.ts           # User management & roles
+├── analytics.ts       # Session analytics & tracking
+├── openrouter.ts      # AI chat integration
+└── schema.ts          # Database schema
 ```
 
-### Available Scripts
+### Scripts
 
 ```bash
-npm run dev           # Start Vite dev server
+npm run dev           # Start Vite dev server (port 5173)
 npm run convex        # Start Convex backend
-npm run build         # Build for production
-npm run preview       # Preview production build
 ./start-dev.sh        # Start both servers at once
+npm run build         # Build for production
+npm test              # Run tests with Vitest
+npm run test:ui       # Open Vitest UI
 ```
 
 ### Environment Variables
 
-**Convex (Backend)**:
+**.env.local** (Frontend):
 
-- `OPENROUTER_API_KEY` - Required for AI chat (set via `npx convex env set`)
+```bash
+VITE_CONVEX_URL=https://your-deployment.convex.cloud
+VITE_AUTH0_DOMAIN=your-domain.us.auth0.com
+VITE_AUTH0_CLIENT_ID=your-client-id
+```
 
-**Vite (Frontend)** - Auto-managed by Convex:
+**Convex** (Backend - set via CLI):
 
-- `VITE_CONVEX_URL` - Convex deployment URL (in `.env` or `.env.local`)
-- `CONVEX_DEPLOYMENT` - Deployment identifier (auto-generated)
-
-**Note**: Convex creates `.env.local` automatically when you run `npx convex dev`. Both `.env` and `.env.local` work (`.env.local` takes priority). Keep `.env` private (gitignored) and use `.env.example` for templates.
-
-## 🎨 UI/UX Features
-
-- **Mobile-first**: Safe-area padding for iOS notches
-- **Keyboard shortcuts**: Enter to send, Tab navigation
-- **Reduced motion**: Respects user preferences
-- **Skip links**: Accessibility for keyboard users
-- **ARIA labels**: Screen reader friendly
-- **SEO optimized**: Meta tags, semantic HTML
-
-## 🧪 Testing Checklist
-
-- [ ] First-time user: Session auto-created, can type immediately
-- [ ] Returning user: No auto-session, must click "New Chat"
-- [ ] Personality toggle: Green when ON, gray when OFF
-- [ ] Mobile: Hamburger menu, responsive layout, safe areas
-- [ ] Dark mode: Toggle works, persists across sessions
-- [ ] Send message: AI responds, usage stats update
-- [ ] Delete session: Removes from sidebar, clears if current
+```bash
+npx convex env set OPENROUTER_API_KEY "your-key"
+npx convex env set AUTH0_DOMAIN "your-domain.us.auth0.com"
+npx convex env set AUTH0_CLIENT_ID "your-client-id"
+```
 
 ## 🐛 Troubleshooting
 
@@ -186,78 +190,85 @@ npm run preview       # Preview production build
 
 ```bash
 npx convex env set OPENROUTER_API_KEY "your-key"
-# Verify:
-npx convex env list
+npx convex env list  # Verify it's set
 ```
+
+### Auth0 403 Forbidden error
+
+1. Check Auth0 Dashboard → Applications → Settings
+2. Verify Callback URLs include: `http://localhost:5173/chat`
+3. Verify Web Origins include: `http://localhost:5173`
+4. Enable "Refresh Token" in Grant Types (Advanced Settings)
+5. Clear browser cache and try again
 
 ### Port already in use
 
 ```bash
 lsof -ti:5173 | xargs kill  # Kill Vite
-lsof -ti:3000 | xargs kill  # Kill Convex
+lsof -ti:3000 | xargs kill  # Kill Convex (if needed)
 ./start-dev.sh              # Restart
 ```
 
-### Tailwind CSS cache issues
+### Can't access admin dashboard
 
-```bash
-rm -rf node_modules/.vite
-npm run dev
-```
-
-### Fast Refresh warnings
-
-Ensure components-only exports in `.tsx` files. Move hooks/utils to separate files.
+1. Confirm you're logged in
+2. Check your role in Convex Dashboard → users table
+3. Role must be `"admin"` (not `"user"`)
+4. Hard refresh: Cmd+Shift+R (Mac) or Ctrl+Shift+R (Windows)
 
 ## 📦 Deployment
 
-### Convex Backend
+### Backend (Convex)
 
 ```bash
 npx convex deploy
-# Set production env vars:
+# Set production environment variables:
 npx convex env set OPENROUTER_API_KEY "your-key" --prod
+npx convex env set AUTH0_DOMAIN "your-domain.us.auth0.com" --prod
+npx convex env set AUTH0_CLIENT_ID "your-client-id" --prod
 ```
 
-### Frontend (Vite)
+### Frontend (Vercel/Netlify)
 
 ```bash
 npm run build
-# Deploy dist/ folder to Vercel, Netlify, etc.
+# Deploy the dist/ folder
+
+# Or use Vercel CLI:
+vercel deploy
 ```
 
-Update `index.html` canonical URL before deploying.
+**Important**: Update Auth0 Callback/Logout URLs with your production domain.
+
+📋 Full checklist: [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)
 
 ## 🏗️ Tech Stack
 
-- **Frontend**: React 18 + TypeScript + Vite
-- **UI Framework**: Tailwind CSS v4 + ShadCN UI
-- **Backend**: Convex (Serverless + Real-time DB)
+- **Frontend**: React 19 + TypeScript + Vite
+- **UI**: Tailwind CSS v4 + ShadCN UI components
+- **Backend**: Convex (serverless + real-time database)
 - **AI**: Claude 4.5 Sonnet via OpenRouter
-- **Styling**: PostCSS with @tailwindcss/postcss
-- **State**: React Context API + localStorage
+- **Auth**: Auth0 (authentication + role-based access)
+- **Charts**: Recharts for analytics visualization
+- **Testing**: Vitest + React Testing Library
+
+## 📚 Documentation
+
+- **[AUTH0_SETUP.md](./AUTH0_SETUP.md)** - Auth0 configuration guide
+- **[QUICK_ADMIN_SETUP.md](./QUICK_ADMIN_SETUP.md)** - Make yourself an admin
+- **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Production deployment steps
+- **[convex/README.md](./convex/README.md)** - Backend API documentation
+
+## ⚠️ Important Notes
+
+- **Not Medical Advice**: This chatbot is NOT a replacement for professional mental health services. Always seek help from qualified healthcare providers for serious mental health concerns.
+- **Privacy**: All conversations are stored securely in Convex. Only you and admins can access your chat history.
+- **Costs**: OpenRouter charges per token. Monitor usage in the admin dashboard.
 
 ## 📄 License
 
-MIT License - feel free to use this project for your own purposes.
-
-## ⚠️ Disclaimer
-
-This chatbot is not a replacement for professional mental health services. Always seek help from qualified healthcare providers for serious mental health concerns.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit issues or pull requests.
-
-## 📬 Support
-
-If you encounter issues:
-
-1. Check the [Troubleshooting](#-troubleshooting) section
-2. Verify your OpenRouter API key is set correctly
-3. Ensure both Convex and Vite servers are running
-4. Check browser console for errors
+MIT License - Free to use for personal and commercial projects.
 
 ---
 
-**Made with ❤️ using React + Convex + OpenRouter**
+**Made with ❤️ using React + Convex + Claude AI**

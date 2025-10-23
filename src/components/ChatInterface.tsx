@@ -4,13 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypingIndicator";
-import { Send, Menu, LogOut } from "lucide-react";
+import { Send, Menu, LayoutDashboard } from "lucide-react";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { usePersonality } from "@/hooks/usePersonality";
 import { getPersonalityInfo } from "@/lib/personalities";
-import { useAuth0 } from "@auth0/auth0-react";
+import { useNavigate } from "react-router-dom";
 
 interface ChatInterfaceProps {
   sessionId: Id<"sessions"> | null;
@@ -38,15 +38,7 @@ export default function ChatInterface({
 
   const { selectedPersona } = usePersonality();
   const currentPersonality = getPersonalityInfo(selectedPersona);
-  const { logout, user } = useAuth0();
-
-  const handleLogout = () => {
-    logout({
-      logoutParams: {
-        returnTo: window.location.origin,
-      },
-    });
-  };
+  const navigate = useNavigate();
 
   // Auto-scroll to newest message
   useEffect(() => {
@@ -119,7 +111,7 @@ export default function ChatInterface({
   ];
 
   return (
-    <div className="flex min-h-[100svh] flex-col bg-gradient-to-b from-secondary/30 to-background">
+    <div className="flex flex-1 min-h-[100svh] flex-col bg-gradient-to-b from-secondary/30 to-background">
       {/* Header */}
       <header className="sticky top-0 z-20 border-b bg-primary text-primary-foreground shadow-sm px-3 sm:px-4 py-4 pt-[calc(env(safe-area-inset-top)+0.5rem)]">
         <div className="flex items-center justify-between max-w-4xl mx-auto gap-3">
@@ -154,24 +146,17 @@ export default function ChatInterface({
             </div>
           </div>
 
-          {/* User Info & Logout */}
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <div className="hidden sm:flex flex-col items-end min-w-0">
-              <span className="text-xs text-primary-foreground/80 truncate max-w-[150px]">
-                {user?.name || user?.email}
-              </span>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="flex-shrink-0 hover:bg-primary-foreground/10"
-              onClick={handleLogout}
-              aria-label="Sign out"
-              title="Sign out"
-            >
-              <LogOut className="h-5 w-5" />
-            </Button>
-          </div>
+          {/* Dashboard Button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="flex-shrink-0 hover:bg-primary-foreground/10"
+            onClick={() => navigate("/dashboard")}
+            aria-label="Open dashboard"
+            title="Dashboard"
+          >
+            <LayoutDashboard className="h-5 w-5" />
+          </Button>
         </div>
       </header>
 
