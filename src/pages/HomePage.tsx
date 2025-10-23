@@ -30,15 +30,13 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50">
       {/* Header */}
       <header className="container mx-auto px-4 py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <MessageCircle className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold text-gray-900">
-              Emotional Support Chat
-            </h1>
+            <h1 className="text-2xl font-bold text-gray-900">🌿 MindMate</h1>
           </div>
         </div>
       </header>
@@ -47,12 +45,12 @@ export default function HomePage() {
       <main className="container mx-auto px-4 py-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
-            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-6">
+            <span className="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium mb-6">
               AI-Powered Emotional Support
             </span>
             <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Your Personal
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">
                 {" "}
                 Emotional Support{" "}
               </span>
@@ -87,8 +85,8 @@ export default function HomePage() {
           {/* Features Grid */}
           <div className="grid md:grid-cols-3 gap-8 mt-20">
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
-                <Shield className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
+                <Shield className="h-6 w-6 text-green-600" />
               </div>
               <h3 className="text-xl font-semibold mb-3 text-gray-900">
                 Private & Secure
@@ -100,8 +98,8 @@ export default function HomePage() {
             </div>
 
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
-                <Sparkles className="h-6 w-6 text-purple-600" />
+              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
+                <Sparkles className="h-6 w-6 text-emerald-600" />
               </div>
               <h3 className="text-xl font-semibold mb-3 text-gray-900">
                 AI-Powered
@@ -113,8 +111,8 @@ export default function HomePage() {
             </div>
 
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
-                <Heart className="h-6 w-6 text-pink-600" />
+              <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mb-4 mx-auto">
+                <Heart className="h-6 w-6 text-teal-600" />
               </div>
               <h3 className="text-xl font-semibold mb-3 text-gray-900">
                 Always Available
@@ -131,7 +129,7 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="container mx-auto px-4 py-8 mt-20 border-t">
         <p className="text-center text-gray-500 text-sm">
-          © 2025 Emotional Support Chat. Your well-being matters.
+          © 2025 MindMate - Emotional Support Chat. Your well-being matters.
         </p>
       </footer>
     </div>
