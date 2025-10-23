@@ -83,6 +83,7 @@ npx convex env set AUTH0_CLIENT_ID your-auth0-client-id --prod
 ### 4. Redeploy on Vercel
 
 **IMPORTANT**: Make sure you have `vercel.json` in your repository root:
+
 ```json
 {
   "rewrites": [
@@ -93,6 +94,7 @@ npx convex env set AUTH0_CLIENT_ID your-auth0-client-id --prod
   ]
 }
 ```
+
 This file tells Vercel to serve `index.html` for all routes, enabling client-side routing with React Router.
 
 After setting up environment variables and ensuring `vercel.json` exists, you need to redeploy:

@@ -1,7 +1,9 @@
 # 🔧 FIX: Callback URL Mismatch Error
 
 ## The Problem
+
 You're getting this error:
+
 ```
 Callback URL mismatch.
 The provided redirect_uri is not in the list of allowed callback URLs.
@@ -20,22 +22,27 @@ Go to your Auth0 Dashboard and update the callback URLs with **spaces after comm
 3. **Find "Application URIs" section** and update these fields:
 
 #### ✅ Allowed Callback URLs:
+
 **Copy this exactly (with space after comma):**
+
 ```
 http://localhost:5173/chat, https://emotional-support-chatbot-eight.vercel.app/chat
 ```
 
 #### ✅ Allowed Logout URLs:
+
 ```
 http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ```
 
 #### ✅ Allowed Web Origins:
+
 ```
 http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ```
 
 #### ✅ Allowed Origins (CORS):
+
 ```
 http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ```
@@ -58,6 +65,7 @@ http://localhost:5173, https://emotional-support-chatbot-eight.vercel.app
 ## Alternative Format (if spaces don't work):
 
 Some Auth0 versions accept URLs on separate lines:
+
 ```
 http://localhost:5173/chat
 https://emotional-support-chatbot-eight.vercel.app/chat
@@ -84,16 +92,19 @@ Try this if the comma-separated format doesn't work.
 1. **Exact URL match**: Make sure you're being redirected to exactly `http://localhost:5173/chat` or `https://emotional-support-chatbot-eight.vercel.app/chat`
 
 2. **Port number**: If you're running on a different port (like 5174), add that URL too:
+
    ```
    http://localhost:5173/chat, http://localhost:5174/chat, https://emotional-support-chatbot-eight.vercel.app/chat
    ```
 
 3. **Auth0 domain**: Verify your Auth0 domain in `.env.local` matches:
+
    ```
    VITE_AUTH0_DOMAIN=dev-0hgz613sulw430rh.us.auth0.com
    ```
 
 4. **Client ID**: Verify your client ID matches:
+
    ```
    VITE_AUTH0_CLIENT_ID=sNoDLhYrMh9xWQt4MJKLbWQGARCPGojf
    ```
@@ -109,11 +120,13 @@ Try this if the comma-separated format doesn't work.
 ## Quick Test
 
 Run this to verify your environment variables:
+
 ```bash
 cat .env.local | grep VITE_AUTH0
 ```
 
 Should show:
+
 ```
 VITE_AUTH0_DOMAIN=dev-0hgz613sulw430rh.us.auth0.com
 VITE_AUTH0_CLIENT_ID=sNoDLhYrMh9xWQt4MJKLbWQGARCPGojf

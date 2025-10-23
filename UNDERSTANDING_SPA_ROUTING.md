@@ -3,6 +3,7 @@
 ## The Problem You Hit
 
 When deploying a React app with React Router (using `BrowserRouter`) to Vercel, you get a **404 NOT_FOUND** error when:
+
 - Directly navigating to a route like `/chat`
 - Refreshing the page on any route except `/`
 - Clicking a link from outside your app
@@ -42,6 +43,7 @@ Step 5: Vercel returns 404 NOT_FOUND ❌
 ```
 
 **Why the homepage works:**
+
 ```
 User visits: https://your-app.vercel.app/
 Vercel finds: dist/index.html ✅
@@ -51,9 +53,7 @@ Vercel finds: dist/index.html ✅
 
 ```json
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
 ```
 
@@ -76,6 +76,7 @@ Step 7: React Router renders ChatPage component ✅
 ## The Mental Model
 
 ### Traditional Multi-Page Website
+
 ```
 Server has:
   /index.html       → Homepage
@@ -86,6 +87,7 @@ User visits /about → Server sends about.html
 ```
 
 ### Single Page Application
+
 ```
 Server has:
   /index.html       → The ONLY HTML file
@@ -113,6 +115,7 @@ User visits /contact → Server sends index.html
 **Cost**: Need to configure hosting to always serve `index.html`
 
 Different platforms, different configs:
+
 ```
 Vercel     → vercel.json
 Netlify    → _redirects file
@@ -126,6 +129,7 @@ Firebase   → firebase.json rewrites
 ### Without a Server (Local Development)
 
 When you run `npm run dev`:
+
 ```javascript
 // Vite dev server is running
 // It automatically rewrites all routes to index.html
@@ -135,6 +139,7 @@ When you run `npm run dev`:
 ### On Production (Static Host)
 
 Production servers don't know about your JavaScript routing:
+
 ```javascript
 // React Router code (runs in browser):
 <BrowserRouter>
@@ -151,12 +156,13 @@ Production servers don't know about your JavaScript routing:
 ## Alternative: Hash Router (Why Not to Use It)
 
 ```javascript
-import { HashRouter } from 'react-router-dom';
+import { HashRouter } from "react-router-dom";
 
 // URLs become: example.com/#/chat
 ```
 
 ### How It Works
+
 ```
 User visits: example.com/#/chat
 Server sees: example.com/      ← Everything after # is ignored!
@@ -172,6 +178,7 @@ JS reads: #/chat and shows ChatPage
 4. **Sharing Issues**: Some platforms strip the hash
 
 **Only use HashRouter if:**
+
 - Deploying to GitHub Pages (free hosting limitation)
 - Cannot modify server configuration
 - Prototyping quickly
@@ -191,7 +198,7 @@ JS reads: #/chat and shows ChatPage
 
 ### What This Means
 
-- **"source": "/(.*)"** - Match any URL path (the regex `(.*)` means "anything")
+- **"source": "/(.\*)"** - Match any URL path (the regex `(.*)` means "anything")
 - **"destination": "/index.html"** - Serve index.html for all matched paths
 - This is a **rewrite**, not a **redirect**
   - Rewrite: URL stays same, but different file served
@@ -204,7 +211,7 @@ JS reads: #/chat and shows ChatPage
   "rewrites": [
     // Serve actual files if they exist (images, CSS, JS)
     { "handle": "filesystem" },
-    
+
     // For everything else, serve index.html
     { "source": "/(.*)", "destination": "/index.html" }
   ]
@@ -218,9 +225,7 @@ JS reads: #/chat and shows ChatPage
 ```json
 // ❌ WRONG - This will break your app!
 {
-  "redirects": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "redirects": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
 
 // Browser sees:
@@ -230,9 +235,7 @@ JS reads: #/chat and shows ChatPage
 ```json
 // ✅ CORRECT - Use rewrites
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
 
 // Browser sees:
@@ -306,6 +309,7 @@ git push
 ### 1. Server-Side Rendering (SSR)
 
 Frameworks like Next.js avoid this issue:
+
 ```javascript
 // Next.js has real server routes
 // No need for vercel.json rewrites
@@ -315,6 +319,7 @@ Frameworks like Next.js avoid this issue:
 ### 2. Static Site Generation (SSG)
 
 Pre-rendering routes at build time:
+
 ```javascript
 // Generates HTML for each route
 // /index.html, /chat.html, /about.html
@@ -324,6 +329,7 @@ Pre-rendering routes at build time:
 ### 3. Progressive Web Apps (PWAs)
 
 Service workers can handle routing:
+
 ```javascript
 // Service worker intercepts requests
 // Can serve cached responses for any route
@@ -333,6 +339,7 @@ Service workers can handle routing:
 ## Quick Reference
 
 ### File to Create
+
 ```json
 // vercel.json
 {
@@ -346,6 +353,7 @@ Service workers can handle routing:
 ```
 
 ### Location
+
 ```
 Your-Project/
 ├── vercel.json  ← Here, at root level
@@ -355,6 +363,7 @@ Your-Project/
 ```
 
 ### Commit & Deploy
+
 ```bash
 git add vercel.json
 git commit -m "Add vercel.json for SPA routing"
@@ -362,6 +371,7 @@ git push
 ```
 
 ### Test
+
 ```
 ✅ https://your-app.vercel.app/
 ✅ https://your-app.vercel.app/chat

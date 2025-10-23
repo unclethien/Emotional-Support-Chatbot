@@ -17,7 +17,6 @@ function App() {
         </AuthLoading>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/debug" element={<DebugPage />} />
           <Route
             path="/chat"
             element={
