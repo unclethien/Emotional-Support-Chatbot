@@ -30,10 +30,17 @@ export default defineSchema({
     isAbandoned: v.optional(v.boolean()), // True if user quit early
     averageSentiment: v.optional(v.number()), // Average sentiment score (-1 to 1)
     engagementScore: v.optional(v.number()), // Engagement depth (0-100)
+    // Word count metrics
+    totalWords: v.optional(v.number()), // Total words in all messages
+    userWords: v.optional(v.number()), // Words in user messages only
+    avgWordsPerMessage: v.optional(v.number()), // Average words per user message
+    // Engagement flags
+    isHighEngagement: v.optional(v.boolean()), // True if meets engagement thresholds
   })
     .index("by_user", ["userId", "createdAt"])
     .index("by_created_at", ["createdAt"])
-    .index("by_abandoned", ["isAbandoned"]),
+    .index("by_abandoned", ["isAbandoned"])
+    .index("by_engagement", ["isHighEngagement"]),
 
   messages: defineTable({
     sessionId: v.id("sessions"),
@@ -46,6 +53,8 @@ export default defineSchema({
     // Sentiment analysis
     sentiment: v.optional(v.number()), // -1 (negative) to 1 (positive)
     sentimentLabel: v.optional(v.string()), // "positive", "neutral", "negative"
+    // Word count
+    wordCount: v.optional(v.number()), // Number of words in this message
   })
     .index("by_session", ["sessionId", "createdAt"])
     .index("by_created_at", ["createdAt"]),

@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, Download } from "lucide-react";
+import { Search, Download, BarChart3 } from "lucide-react";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { formatDistanceToNow } from "date-fns";
@@ -119,6 +119,23 @@ export default function UsersPage() {
         <span className="capitalize">{user.preferredPersona || "N/A"}</span>
       ),
     },
+    {
+      key: "actions",
+      label: "Actions",
+      render: (user) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate(`/dashboard/users/${user.id}/metrics`);
+          }}
+        >
+          <BarChart3 className="w-4 h-4 mr-2" />
+          Metrics
+        </Button>
+      ),
+    },
   ];
 
   const handleExport = () => {
@@ -132,10 +149,22 @@ export default function UsersPage() {
       { key: "status", label: "Status" },
       { key: "totalSessions", label: "Total Sessions" },
       { key: "totalMessages", label: "Total Messages" },
-      { key: "totalCost", label: "Total Cost", format: (value: unknown) => formatCurrencyForCSV(value as number) },
+      {
+        key: "totalCost",
+        label: "Total Cost",
+        format: (value: unknown) => formatCurrencyForCSV(value as number),
+      },
       { key: "preferredPersona", label: "Preferred Persona" },
-      { key: "joinedAt", label: "Joined Date", format: (value: unknown) => formatDateForCSV(value as number) },
-      { key: "lastActive", label: "Last Active", format: (value: unknown) => formatDateForCSV(value as number) },
+      {
+        key: "joinedAt",
+        label: "Joined Date",
+        format: (value: unknown) => formatDateForCSV(value as number),
+      },
+      {
+        key: "lastActive",
+        label: "Last Active",
+        format: (value: unknown) => formatDateForCSV(value as number),
+      },
     ];
 
     const filename = `users-export-${new Date().toISOString().split("T")[0]}.csv`;

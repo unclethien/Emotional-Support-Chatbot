@@ -20,6 +20,7 @@ import type * as chat from "../chat.js";
 import type * as http from "../http.js";
 import type * as openrouter from "../openrouter.js";
 import type * as stats from "../stats.js";
+import type * as userMetrics from "../userMetrics.js";
 import type * as users from "../users.js";
 
 /**
@@ -38,6 +39,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   openrouter: typeof openrouter;
   stats: typeof stats;
+  userMetrics: typeof userMetrics;
   users: typeof users;
 }>;
 export declare const api: FilterApi<

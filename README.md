@@ -13,10 +13,22 @@ A modern, AI-powered emotional support companion built with React, Claude 4.5 So
 
 ### Admin Dashboard
 
-- 📊 **Analytics**: Session analytics, engagement tracking, sentiment analysis
-- 👥 **User Management**: Search, filter, and export user data to CSV
+- 📊 **Enhanced Analytics**:
+  - Word-based engagement metrics (Total Words, Avg Words/Message)
+  - Interactive persona distribution pie chart
+  - DAU/WAU/MAU toggle for flexible time analysis
+  - Daily words volume visualization
+- 👥 **User Management**:
+  - Search, filter, and export user data to CSV
+  - Per-user detailed metrics dashboard
+  - Individual engagement and sentiment tracking
 - 🔐 **Admin Roles**: Promote/demote users with visual role management
-- 📈 **Insights**: Real-time metrics, persona distribution, user engagement scores
+- 💚 **Health & Quality Signals**:
+  - Real-time sentiment monitoring
+  - Mood improvement tracking
+  - Crisis escalation alerts
+- 💰 **Cost Visibility**: Enhanced cost tracking with per-1K-message estimates
+- 📈 **Real-time Metrics**: Live KPIs, trend indicators, and interactive charts
 
 ### Technical Features
 
@@ -120,14 +132,35 @@ Choose from 4 distinct companions, each with unique characteristics:
 
 Access comprehensive analytics and management tools:
 
-| Route                  | Description                                              |
-| ---------------------- | -------------------------------------------------------- |
-| `/dashboard`           | Overview with KPIs and real-time metrics                 |
-| `/dashboard/users`     | User management with search, filter, CSV export          |
-| `/dashboard/analytics` | Session analytics, engagement scores, sentiment analysis |
-| `/dashboard/admin`     | Admin role management (promote/demote users)             |
-| `/dashboard/insights`  | Deep analytics, persona distribution, trends             |
-| `/dashboard/settings`  | System configuration and feature toggles                 |
+| Route                          | Description                                              |
+| ------------------------------ | -------------------------------------------------------- |
+| `/dashboard`                   | Overview with enhanced KPIs and real-time metrics        |
+| `/dashboard/users`             | User management with search, filter, CSV export          |
+| `/dashboard/users/:id/metrics` | Detailed per-user analytics and engagement insights      |
+| `/dashboard/analytics`         | Session analytics, engagement scores, sentiment analysis |
+| `/dashboard/admin`             | Admin role management (promote/demote users)             |
+| `/dashboard/insights`          | Deep analytics, persona distribution, trends             |
+| `/dashboard/settings`          | System configuration and feature toggles                 |
+
+#### Dashboard Features
+
+**Overview Page** (`/dashboard`):
+
+- 📊 **9 KPI Cards**: Active users, messages, sessions, costs, word metrics
+- 📈 **DAU/WAU/MAU Toggle**: Switch between daily, weekly, monthly active user views
+- 🥧 **Persona Distribution**: Interactive pie chart showing personality type usage
+- 💚 **Health Cards**: Real-time sentiment, mood improvement, and escalation tracking
+- 📊 **Charts**: Daily costs, words volume, and engagement trends
+- ⓘ **Tooltips**: Info icons on all metrics for clear explanations
+
+**User Metrics Page** (`/dashboard/users/:userId/metrics`):
+
+- 📊 **8 KPI Cards**: Sessions, duration, words, engagement per user
+- 📑 **4 Tabbed Views**:
+  - **Overview**: Weekly activity and message volume
+  - **Engagement**: Score trends and session duration
+  - **Sentiment**: Emotional trends and personality usage
+  - **Patterns**: Time-of-day and day-of-week activity
 
 ## 🛠️ Development
 
@@ -164,7 +197,10 @@ npm run convex        # Start Convex backend
 npm run build         # Build for production
 npm test              # Run tests with Vitest
 npm run test:ui       # Open Vitest UI
+npx tsc --noEmit      # Check TypeScript errors
 ```
+
+**Test Coverage**: 57 tests across utilities, components, and integration
 
 ### Environment Variables
 
@@ -254,8 +290,16 @@ vercel deploy
 
 ## 📚 Documentation
 
+### User Guides
+
 - **[AUTH0_SETUP.md](./AUTH0_SETUP.md)** - Auth0 configuration guide
 - **[QUICK_ADMIN_SETUP.md](./QUICK_ADMIN_SETUP.md)** - Make yourself an admin
+- **[DASHBOARD_QUICKSTART.md](./DASHBOARD_QUICKSTART.md)** - Dashboard features and quick start
+
+### Technical Documentation
+
+- **[DASHBOARD_ENHANCEMENTS.md](./DASHBOARD_ENHANCEMENTS.md)** - Dashboard architecture and API reference
+- **[VISUAL_TESTING_GUIDE.md](./VISUAL_TESTING_GUIDE.md)** - QA testing guide with visual verification
 - **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Production deployment steps
 - **[convex/README.md](./convex/README.md)** - Backend API documentation
 

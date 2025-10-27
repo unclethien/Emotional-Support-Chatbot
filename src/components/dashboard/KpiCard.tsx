@@ -1,5 +1,11 @@
 import { Card } from "@/components/ui/card";
-import { ArrowUp, ArrowDown, Minus } from "lucide-react";
+import { ArrowUp, ArrowDown, Minus, Info } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface KpiCardProps {
   title: string;
@@ -8,6 +14,7 @@ interface KpiCardProps {
   trend?: "up" | "down" | "neutral";
   icon?: React.ReactNode;
   description?: string;
+  tooltip?: string;
 }
 
 export default function KpiCard({
@@ -17,6 +24,7 @@ export default function KpiCard({
   trend = "neutral",
   icon,
   description,
+  tooltip,
 }: KpiCardProps) {
   const getTrendColor = () => {
     if (trend === "up") return "text-green-600";
@@ -31,7 +39,21 @@ export default function KpiCard({
     <Card className="p-6 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-medium text-muted-foreground">{title}</p>
+            {tooltip && (
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-4 h-4 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p className="max-w-xs">{tooltip}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
+          </div>
           <p className="text-3xl font-bold mt-2">{value}</p>
           {change !== undefined && (
             <div

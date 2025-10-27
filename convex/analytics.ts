@@ -28,6 +28,29 @@ export const updateSessionAnalytics = internalMutation({
     const lastMessage = messages[messages.length - 1];
     const durationMs = lastMessage.createdAt - firstMessage.createdAt;
 
+    // Calculate word counts
+    const countWords = (text: string) => {
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    };
+
+    // Count words and update message records
+    for (const message of messages) {
+      const wordCount = countWords(message.content);
+      await ctx.db.patch(message._id, { wordCount });
+    }
+
+    // Calculate totals
+    const totalWords = messages.reduce(
+      (sum, m) => sum + countWords(m.content),
+      0
+    );
+    const userWords = userMessages.reduce(
+      (sum, m) => sum + countWords(m.content),
+      0
+    );
+    const avgWordsPerMessage =
+      userMessages.length > 0 ? userWords / userMessages.length : 0;
+
     // Calculate average sentiment
     const messagesWithSentiment = messages.filter(
       (m) => m.sentiment !== undefined
@@ -40,7 +63,7 @@ export const updateSessionAnalytics = internalMutation({
           ) / messagesWithSentiment.length
         : undefined;
 
-    // Calculate engagement score (based on message frequency and length)
+    // Calculate engagement score (based on message frequency, length, and word count)
     const avgTimeBetweenMessages =
       messages.length > 1 ? durationMs / (messages.length - 1) : 0;
     const avgMessageLength =
@@ -49,9 +72,16 @@ export const updateSessionAnalytics = internalMutation({
     // Engagement score: 0-100
     // Lower time between messages = higher engagement
     // Longer messages = higher engagement
-    const timeScore = Math.max(0, 100 - (avgTimeBetweenMessages / 60000) * 10); // Penalize slow responses
-    const lengthScore = Math.min(100, (avgMessageLength / 200) * 100); // Reward longer messages
-    const engagementScore = timeScore * 0.6 + lengthScore * 0.4;
+    // More words = higher engagement
+    const timeScore = Math.max(0, 100 - (avgTimeBetweenMessages / 60000) * 10);
+    const lengthScore = Math.min(100, (avgMessageLength / 200) * 100);
+    const wordScore = Math.min(100, (avgWordsPerMessage / 30) * 100);
+    const engagementScore =
+      timeScore * 0.4 + lengthScore * 0.3 + wordScore * 0.3;
+
+    // Determine if session is high engagement
+    const isHighEngagement =
+      userMessages.length >= 10 && userWords >= 200 && avgWordsPerMessage >= 20;
 
     // Determine if session was abandoned (< 3 messages or last message > 5 min ago)
     const now = Date.now();
@@ -69,6 +99,10 @@ export const updateSessionAnalytics = internalMutation({
       isAbandoned,
       averageSentiment,
       engagementScore: Math.round(engagementScore),
+      totalWords,
+      userWords,
+      avgWordsPerMessage: Math.round(avgWordsPerMessage * 10) / 10,
+      isHighEngagement,
       updatedAt: now,
     });
   },

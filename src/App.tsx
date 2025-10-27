@@ -13,6 +13,7 @@ import InsightsPage from "./pages/dashboard/InsightsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 import AdminManagementPage from "./pages/dashboard/AdminManagementPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
+import UserMetricsPage from "./pages/dashboard/UserMetricsPage";
 
 function App() {
   // Automatically sync Auth0 user to Convex on login
@@ -63,6 +64,16 @@ function App() {
               <Authenticated>
                 <AdminRoute>
                   <UserDetailPage />
+                </AdminRoute>
+              </Authenticated>
+            }
+          />
+          <Route
+            path="/dashboard/users/:userId/metrics"
+            element={
+              <Authenticated>
+                <AdminRoute>
+                  <UserMetricsPage />
                 </AdminRoute>
               </Authenticated>
             }
