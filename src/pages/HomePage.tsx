@@ -22,6 +22,13 @@ export default function HomePage() {
     });
   };
 
+  const handleSignup = () => {
+    loginWithRedirect({
+      appState: { returnTo: "/chat" },
+      authorizationParams: { screen_hint: "signup" },
+    });
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -67,10 +74,18 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
             <Button
               size="lg"
-              onClick={handleLogin}
+              onClick={handleSignup}
               className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-shadow"
             >
               Start Chatting
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={handleLogin}
+              className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-shadow"
+            >
+              Login
             </Button>
           </div>
 
