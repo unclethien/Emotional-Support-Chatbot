@@ -2,7 +2,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "../components/ui/button";
-import { MessageCircle, Shield, Sparkles, Heart } from "lucide-react";
+import { Shield, Sparkles, Heart } from "lucide-react";
+import herbLogo from "../../public/herb-noto-512.png";
 
 export default function HomePage() {
   const { loginWithRedirect, isAuthenticated, isLoading } = useAuth0();
@@ -35,7 +36,11 @@ export default function HomePage() {
       <header className="container mx-auto px-4 py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MessageCircle className="h-8 w-8 text-primary" />
+            <img
+              src="/herb-noto-512.png"
+              alt="MindMate Herb Logo"
+              className="h-10 w-10"
+            />
             <h1 className="text-2xl font-bold text-gray-900">🌿 MindMate</h1>
           </div>
         </div>
@@ -69,16 +74,7 @@ export default function HomePage() {
               onClick={handleLogin}
               className="text-lg px-8 py-6 shadow-lg hover:shadow-xl transition-shadow"
             >
-              <MessageCircle className="mr-2 h-5 w-5" />
               Start Chatting
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={handleLogin}
-              className="text-lg px-8 py-6"
-            >
-              Sign In
             </Button>
           </div>
 
