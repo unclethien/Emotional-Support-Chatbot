@@ -60,7 +60,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           <ArrowLeft className="w-4 h-4" />
           Back to Chat
         </Link>
-        <h1 className="text-lg font-bold text-primary">🌿 Admin Dashboard</h1>
+        <h1 className="text-lg font-bold text-primary">Admin Dashboard</h1>
       </div>
 
       {/* Navigation */}
@@ -119,7 +119,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Mobile Header */}
         <div className="lg:hidden flex items-center justify-between p-4 border-b bg-white">
-          <h1 className="text-lg font-bold text-primary">🌿 Dashboard</h1>
+          <h1 className="text-lg font-bold text-primary">Dashboard</h1>
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">

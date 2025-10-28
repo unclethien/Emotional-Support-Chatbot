@@ -37,7 +37,7 @@ export default function HomePage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img src={herbLogo} alt="MindMate Logo" className="h-10 w-10" />
-            <h1 className="text-2xl font-bold text-gray-900">🌿 MindMate</h1>
+            <h1 className="text-2xl font-bold text-gray-900">MindMate</h1>
           </div>
         </div>
       </header>

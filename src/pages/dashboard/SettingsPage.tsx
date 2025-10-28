@@ -12,7 +12,7 @@ import type { AdminSettings } from "@/types/dashboard";
 
 // Default settings
 const defaultSettings: AdminSettings = {
-  systemName: "🌿 MindMate",
+  systemName: "MindMate",
   maintenanceMode: false,
   maxSessionsPerUser: 100,
   costAlertThreshold: 10.0,

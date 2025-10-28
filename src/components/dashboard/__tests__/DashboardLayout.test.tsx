@@ -34,7 +34,7 @@ describe("DashboardLayout", () => {
       </DashboardLayout>
     );
 
-    expect(screen.getByText("🌿 Admin Dashboard")).toBeInTheDocument();
+    expect(screen.getByText("Admin Dashboard")).toBeInTheDocument();
   });
 
   it("renders navigation links", () => {

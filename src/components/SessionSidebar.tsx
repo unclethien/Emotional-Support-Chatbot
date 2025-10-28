@@ -95,7 +95,7 @@ function SidebarContent({
     <div className="flex h-full flex-col pt-4">
       {/* Header - Fixed at top */}
       <div className="flex-shrink-0 p-4 border-b bg-primary/5">
-        <h1 className="text-lg font-bold mb-3 text-primary">🌿 MindMate</h1>
+        <h1 className="text-lg font-bold mb-3 text-primary">MindMate</h1>
         <Button
           onClick={onNewSession}
           className="w-full shadow-sm"
