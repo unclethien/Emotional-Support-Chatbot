@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypingIndicator";
 import { Send, Menu, LayoutDashboard } from "lucide-react";
@@ -133,9 +134,16 @@ export default function ChatInterface({
           </Button>
 
           <div className="flex items-center gap-3 flex-1 min-w-0">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md text-2xl flex-shrink-0">
-              {currentPersonality.emoji}
-            </span>
+            <Avatar className="h-10 w-10 border-2 border-white shadow-md flex-shrink-0">
+              <AvatarImage
+                src={currentPersonality.avatar}
+                alt={currentPersonality.friendlyName}
+                className="object-cover"
+              />
+              <AvatarFallback className="text-lg bg-white">
+                {currentPersonality.friendlyName[0]}
+              </AvatarFallback>
+            </Avatar>
             <div className="flex flex-col min-w-0">
               <h1 className="text-base font-semibold leading-tight text-white truncate">
                 {currentPersonality.friendlyName}
@@ -165,7 +173,16 @@ export default function ChatInterface({
         <div className="max-w-3xl mx-auto py-6">
           {!sessionId ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-16">
-              <div className="text-6xl mb-4">{currentPersonality.emoji}</div>
+              <Avatar className="h-24 w-24 mb-4 border-4 border-border shadow-lg">
+                <AvatarImage
+                  src={currentPersonality.avatar}
+                  alt={currentPersonality.friendlyName}
+                  className="object-cover"
+                />
+                <AvatarFallback className="text-4xl bg-white">
+                  {currentPersonality.friendlyName[0]}
+                </AvatarFallback>
+              </Avatar>
               <h2 className="text-2xl font-semibold mb-2">
                 Hi, I'm {currentPersonality.friendlyName}
               </h2>
@@ -191,7 +208,16 @@ export default function ChatInterface({
             </div>
           ) : messages?.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-16">
-              <div className="text-6xl mb-4">{currentPersonality.emoji}</div>
+              <Avatar className="h-24 w-24 mb-4 border-4 border-border shadow-lg">
+                <AvatarImage
+                  src={currentPersonality.avatar}
+                  alt={currentPersonality.friendlyName}
+                  className="object-cover"
+                />
+                <AvatarFallback className="text-4xl bg-white">
+                  {currentPersonality.friendlyName[0]}
+                </AvatarFallback>
+              </Avatar>
               <h2 className="text-xl font-semibold mb-2">
                 How are you feeling today?
               </h2>
@@ -263,7 +289,7 @@ export default function ChatInterface({
             </Button>
           </form>
           <p className="text-xs text-muted-foreground mt-2 text-center">
-            Powered by Claude 4.5 Sonnet · Gentle guidance, not a substitute for
+            Powered by Grok-4 · Gentle guidance, not a substitute for
             professional care
           </p>
         </div>

@@ -174,6 +174,12 @@ export const chat = action({
     }
 
     try {
+      // Limit conversation history to stay within 128K context window (cheaper pricing tier)
+      // Rough estimate: 1 token ≈ 4 characters, system prompt ≈ 2K tokens
+      // Keep last ~100K tokens of conversation (≈25K characters per message * 15-20 messages)
+      const MAX_HISTORY_MESSAGES = 20;
+      const recentMessages = args.messages.slice(-MAX_HISTORY_MESSAGES);
+
       // Using x-ai/grok-4 for better characteristic features
       const response = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
@@ -189,10 +195,10 @@ export const chat = action({
             model: "x-ai/grok-4",
             messages: [
               { role: "system", content: systemPrompt },
-              ...args.messages,
+              ...recentMessages,
             ],
             temperature: 0.7,
-            max_tokens: 8000,
+            max_tokens: 4000, // Limit output to 4K tokens to stay under 128K total context
           }),
         }
       );
@@ -224,8 +230,8 @@ interface TokenUsage {
 function calculateGrokCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Grok-4 pricing: $2.00 input / $10.00 output per 1M tokens
-  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 2.0;
-  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 10.0;
+  // Grok-4 pricing (≤128K context): $3.00 input / $15.00 output per 1M tokens
+  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3.0;
+  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15.0;
   return inputCost + outputCost;
 }
