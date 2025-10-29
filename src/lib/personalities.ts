@@ -3,7 +3,8 @@ import type { PersonalityOption, Persona } from "../types";
 export const PERSONALITIES: PersonalityOption[] = [
   {
     id: "default",
-    avatar: "/characters/Kaito.jpg",
+    avatar: "/characters/Kaito.jpg", // Fallback
+    characterId: "kaito", // Convex storage ID
     name: "Balanced & Thoughtful",
     friendlyName: "Kaito",
     description:
@@ -12,6 +13,7 @@ export const PERSONALITIES: PersonalityOption[] = [
   {
     id: "friendly",
     avatar: "/characters/Haruto.jpg",
+    characterId: "haruto",
     name: "Warm & Empathetic",
     friendlyName: "Haruto",
     description:
@@ -20,6 +22,7 @@ export const PERSONALITIES: PersonalityOption[] = [
   {
     id: "calm",
     avatar: "/characters/Hinami.jpg",
+    characterId: "hinami",
     name: "Mindful & Peaceful",
     friendlyName: "Hinami",
     description:
@@ -28,6 +31,7 @@ export const PERSONALITIES: PersonalityOption[] = [
   {
     id: "motivational",
     avatar: "/characters/Riku.jpg",
+    characterId: "riku",
     name: "Uplifting & Energetic",
     friendlyName: "Riku",
     description: "Determined, energetic, and unshakably positive. The coach who helps you recognize your strength and potential",

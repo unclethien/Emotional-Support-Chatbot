@@ -1,6 +1,6 @@
 import { usePersonality } from "@/hooks/usePersonality";
 import { getPersonalityInfo } from "@/lib/personalities";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { CharacterAvatar } from "@/components/CharacterAvatar";
 
 export default function TypingIndicator() {
   const { selectedPersona } = usePersonality();
@@ -8,16 +8,13 @@ export default function TypingIndicator() {
 
   return (
     <div className="flex items-start gap-3 mb-5">
-      <Avatar className="flex-shrink-0 w-10 h-10 border-2 border-primary/20 shadow-md">
-        <AvatarImage
-          src={currentPersonality.avatar}
-          alt={currentPersonality.friendlyName}
-          className="object-cover"
-        />
-        <AvatarFallback className="text-lg bg-white">
-          {currentPersonality.friendlyName[0]}
-        </AvatarFallback>
-      </Avatar>
+      <CharacterAvatar
+        characterId={currentPersonality.characterId}
+        fallbackSrc={currentPersonality.avatar}
+        alt={currentPersonality.friendlyName}
+        fallbackText={currentPersonality.friendlyName[0]}
+        className="flex-shrink-0 w-10 h-10 border-2 border-primary/20 shadow-md"
+      />
       <div className="flex items-center gap-1 bg-white border border-border px-4 py-3 rounded-2xl rounded-tl-md shadow-sm">
         <div
           className="w-2 h-2 bg-primary/60 rounded-full animate-bounce"

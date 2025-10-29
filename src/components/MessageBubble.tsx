@@ -1,7 +1,7 @@
 import type { Message } from "../types";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
@@ -38,16 +38,13 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
           <span className="text-lg">🙂</span>
         </div>
       ) : (
-        <Avatar className="flex-shrink-0 w-10 h-10 border-2 border-primary/20 shadow-md">
-          <AvatarImage
-            src={currentPersonality.avatar}
-            alt={currentPersonality.friendlyName}
-            className="object-cover"
-          />
-          <AvatarFallback className="text-lg bg-white">
-            {currentPersonality.friendlyName[0]}
-          </AvatarFallback>
-        </Avatar>
+        <CharacterAvatar
+          characterId={currentPersonality.characterId}
+          fallbackSrc={currentPersonality.avatar}
+          alt={currentPersonality.friendlyName}
+          fallbackText={currentPersonality.friendlyName[0]}
+          className="flex-shrink-0 w-10 h-10 border-2 border-primary/20 shadow-md"
+        />
       )}
 
       {/* Message Content */}

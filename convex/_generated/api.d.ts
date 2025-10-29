@@ -16,6 +16,7 @@ import type {
 import type * as admin from "../admin.js";
 import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
+import type * as characterImages from "../characterImages.js";
 import type * as chat from "../chat.js";
 import type * as http from "../http.js";
 import type * as openrouter from "../openrouter.js";
@@ -35,6 +36,7 @@ declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   analytics: typeof analytics;
   auth: typeof auth;
+  characterImages: typeof characterImages;
   chat: typeof chat;
   http: typeof http;
   openrouter: typeof openrouter;

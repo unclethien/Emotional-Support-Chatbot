@@ -28,7 +28,8 @@ export type Persona = "default" | "friendly" | "calm" | "motivational";
 
 export interface PersonalityOption {
   id: Persona;
-  avatar: string;
+  avatar: string; // Fallback URL (public folder)
+  characterId: string; // ID to fetch from Convex storage
   name: string;
   friendlyName: string;
   description: string;

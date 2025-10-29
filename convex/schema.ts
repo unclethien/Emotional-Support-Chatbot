@@ -58,4 +58,12 @@ export default defineSchema({
   })
     .index("by_session", ["sessionId", "createdAt"])
     .index("by_created_at", ["createdAt"]),
+
+  // Character avatar images stored in Convex file storage
+  characterImages: defineTable({
+    characterId: v.string(), // "kaito", "haruto", "hinami", "riku"
+    storageId: v.string(), // Convex storage ID
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index("by_character", ["characterId"]),
 });
