@@ -1,6 +1,7 @@
 import type { Message } from "../types";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
@@ -29,18 +30,25 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
       className={`flex items-start gap-3 mb-5 ${isUser ? "flex-row-reverse" : ""}`}
     >
       {/* Avatar */}
-      <div
-        className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-md ${
-          isUser
-            ? "bg-primary text-primary-foreground"
-            : "bg-white border-2 border-primary/20"
-        }`}
-        aria-hidden
-      >
-        <span className="text-lg">
-          {isUser ? "🙂" : currentPersonality.emoji}
-        </span>
-      </div>
+      {isUser ? (
+        <div
+          className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-md bg-primary text-primary-foreground"
+          aria-hidden
+        >
+          <span className="text-lg">🙂</span>
+        </div>
+      ) : (
+        <Avatar className="flex-shrink-0 w-10 h-10 border-2 border-primary/20 shadow-md">
+          <AvatarImage
+            src={currentPersonality.avatar}
+            alt={currentPersonality.friendlyName}
+            className="object-cover"
+          />
+          <AvatarFallback className="text-lg bg-white">
+            {currentPersonality.friendlyName[0]}
+          </AvatarFallback>
+        </Avatar>
+      )}
 
       {/* Message Content */}
       <div

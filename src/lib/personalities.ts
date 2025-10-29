@@ -3,34 +3,34 @@ import type { PersonalityOption, Persona } from "../types";
 export const PERSONALITIES: PersonalityOption[] = [
   {
     id: "default",
-    emoji: "🧠",
+    avatar: "/characters/Kaito.jpg",
     name: "Balanced & Thoughtful",
-    friendlyName: "Ello",
+    friendlyName: "Kaito",
     description:
-      "A kind, thoughtful guide with emotional logic — balanced and neutral",
+      "Calm, observant, and emotionally intelligent. Like a mentor who balances logic with empathy — steady and grounded",
   },
   {
     id: "friendly",
-    emoji: "☀️",
+    avatar: "/characters/Haruto.jpg",
     name: "Warm & Empathetic",
-    friendlyName: "Sunny",
+    friendlyName: "Haruto",
     description:
-      "A warm companion who listens with empathy and offers gentle guidance",
+      "Warm, optimistic, and emotionally expressive. The friend who makes you feel seen and valued, even when you're struggling",
   },
   {
     id: "calm",
-    emoji: "🌿",
+    avatar: "/characters/Hinami.jpg",
     name: "Mindful & Peaceful",
-    friendlyName: "Luma",
+    friendlyName: "Hinami",
     description:
-      "A soft, soothing presence that creates space for self-discovery",
+      "Gentle, reflective, and deeply present. Creates a peaceful space where you can slow down and explore your feelings",
   },
   {
     id: "motivational",
-    emoji: "🔥",
+    avatar: "/characters/Riku.jpg",
     name: "Uplifting & Energetic",
-    friendlyName: "Vee",
-    description: "An energetic guide who helps you recognize your strengths",
+    friendlyName: "Riku",
+    description: "Determined, energetic, and unshakably positive. The coach who helps you recognize your strength and potential",
   },
 ];
 

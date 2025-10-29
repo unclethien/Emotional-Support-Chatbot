@@ -28,7 +28,7 @@ export type Persona = "default" | "friendly" | "calm" | "motivational";
 
 export interface PersonalityOption {
   id: Persona;
-  emoji: string;
+  avatar: string;
   name: string;
   friendlyName: string;
   description: string;
