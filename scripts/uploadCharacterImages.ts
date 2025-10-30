@@ -2,11 +2,12 @@
  * Script to upload character avatar images to Convex file storage
  *
  * Usage:
- * npm run upload-characters
+ * npm run upload-characters        # Upload to development
+ * npm run upload-characters:prod   # Upload to production
  *
  * This script:
  * 1. Reads character images from public/characters/
- * 2. Uploads them to Convex file storage
+ * 2. Uploads them to Convex file storage (dev or prod based on argument)
  * 3. Saves the storage IDs in the database
  */
 
@@ -21,21 +22,52 @@ import { config } from "dotenv";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Load environment variables from .env.local
-const envPath = resolve(__dirname, "../.env.local");
-if (existsSync(envPath)) {
-  config({ path: envPath });
-  console.log("✅ Loaded environment variables from .env.local");
-} else {
-  console.warn("⚠️  .env.local not found, using process.env");
+// Parse command line arguments
+const args = process.argv.slice(2);
+const environment = args[0] || "dev"; // Default to dev if no argument provided
+
+if (!["dev", "prod"].includes(environment)) {
+  console.error(`❌ Invalid environment: ${environment}`);
+  console.error("Usage: npm run upload-characters [dev|prod]");
+  process.exit(1);
 }
 
-const CONVEX_URL = process.env.VITE_CONVEX_URL;
+const isProd = environment === "prod";
+
+// Load environment variables from appropriate file
+const envPath = isProd ? resolve(__dirname, "../.env") : resolve(__dirname, "../.env.local");
+const envFile = isProd ? ".env" : ".env.local";
+
+if (existsSync(envPath)) {
+  config({ path: envPath });
+  console.log(`✅ Loaded environment variables from ${envFile}`);
+} else {
+  console.error(`❌ ${envFile} file not found`);
+  console.error(`Looked for ${envFile} at: ${envPath}`);
+  process.exit(1);
+}
+
+// Select the appropriate Convex URL based on environment
+const CONVEX_URL = isProd
+  ? process.env.VITE_CONVEX_URL_PROD
+  : process.env.VITE_CONVEX_URL_DEV || process.env.VITE_CONVEX_URL;
 
 if (!CONVEX_URL) {
-  console.error("❌ VITE_CONVEX_URL environment variable is not set");
-  console.error("Please make sure .env.local exists with VITE_CONVEX_URL");
-  console.error(`Looked for .env.local at: ${envPath}`);
+  const envVar = isProd ? "VITE_CONVEX_URL_PROD" : "VITE_CONVEX_URL_DEV";
+  console.error(`❌ ${envVar} environment variable is not set in ${envFile}`);
+  console.error(`Please ensure your ${envFile} file contains ${envVar}`);
+  process.exit(1);
+}
+
+console.log(`📡 Environment: ${environment.toUpperCase()}`);
+console.log(`📡 Convex URL: ${CONVEX_URL}\n`);
+
+// Verify production URL for safety
+if (isProd && !CONVEX_URL.includes("wary-horse-534")) {
+  console.error("⚠️  WARNING: This doesn't look like the production URL!");
+  console.error(`Current URL: ${CONVEX_URL}`);
+  console.error(`Expected production URL to contain: wary-horse-534`);
+  console.error("\n❌ Aborted for safety.");
   process.exit(1);
 }
 
@@ -89,18 +121,29 @@ async function uploadImage(characterId: string, filename: string) {
 }
 
 async function main() {
-  console.log("🚀 Starting character image upload...\n");
-  console.log(`📡 Convex URL: ${CONVEX_URL}\n`);
+  const envLabel = isProd ? "PRODUCTION" : "DEVELOPMENT";
+  console.log(`🚀 Starting character image upload to ${envLabel}...\n`);
+
+  if (isProd) {
+    console.log("⚠️  THIS WILL UPLOAD TO PRODUCTION!\n");
+  }
 
   for (const character of characters) {
     await uploadImage(character.id, character.filename);
   }
 
-  console.log("\n✨ All character images uploaded successfully!");
-  console.log("\n📋 Next steps:");
-  console.log("1. Update src/lib/personalities.ts to use Convex image URLs");
-  console.log("2. Deploy to production: npx convex deploy");
-  console.log("3. Run this script again in production if needed\n");
+  console.log(`\n✨ All character images uploaded successfully to ${envLabel}!`);
+
+  if (isProd) {
+    console.log("\n📋 Verification:");
+    console.log("1. Check Convex production dashboard: https://dashboard.convex.dev");
+    console.log("2. Navigate to Data → characterImages table");
+    console.log("3. Verify all 4 character images are present\n");
+  } else {
+    console.log("\n📋 Next steps:");
+    console.log("1. Verify images in development: npx convex dashboard");
+    console.log("2. When ready, upload to production: npm run upload-characters:prod\n");
+  }
 
   process.exit(0);
 }

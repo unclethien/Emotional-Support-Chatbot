@@ -13,7 +13,8 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "upload-characters": "tsx scripts/uploadCharacterImages.ts"
+    "upload-characters:dev": "tsx scripts/uploadCharacterImages.ts dev",
+    "upload-characters:prod": "tsx scripts/uploadCharacterImages.ts prod"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.8.0",
