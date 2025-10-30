@@ -174,7 +174,7 @@ export const chat = action({
     }
 
     try {
-      // Using Claude 4.5 Sonnet for high-quality emotional support conversations
+      // Using Claude 4.5 Haiku for cheaper emotional support conversations
       const response = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
@@ -186,7 +186,7 @@ export const chat = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "anthropic/claude-sonnet-4.5",
+            model: "anthropic/claude-haiku-4.5",
             messages: [
               { role: "system", content: systemPrompt },
               ...args.messages,
@@ -235,8 +235,8 @@ interface TokenUsage {
 function calculateClaudeCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Claude 4.5 Sonnet pricing: $3.00 input / $15.00 output per 1M tokens
-  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3.0;
-  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15.0;
+  // Claude 4.5 Haiku pricing: $0.25 input / $1.25 output per 1M tokens
+  const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 0.25;
+  const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 1.25;
   return inputCost + outputCost;
 }

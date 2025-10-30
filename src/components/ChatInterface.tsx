@@ -280,7 +280,7 @@ export default function ChatInterface({
             </Button>
           </form>
           <p className="text-xs text-muted-foreground mt-2 text-center">
-            Powered by Claude 4.5 Sonnet · Gentle guidance, not a substitute for
+            Powered by Claude 4.5 Haiku · Gentle guidance, not a substitute for
             professional care
           </p>
         </div>
