@@ -1,13 +1,13 @@
 # 💬 MindMate
 
-A modern, AI-powered emotional support companion built with React, Grok-4 (via OpenRouter), ShadCN UI, and Convex.
+A modern, AI-powered emotional support companion built with React, Claude 4.5 Sonnet (via OpenRouter), ShadCN UI, and Convex.
 
 ## ✨ Features
 
 ### Chat Experience
 
 - 🤖 **Multiple AI Personalities**: Choose from 4 unique Naruto-inspired companions (Kaito, Haruto, Hinami, Riku)
-- 💬 **Real-time Chat**: Powered by Grok-4 via OpenRouter
+- 💬 **Real-time Chat**: Powered by Claude 4.5 Sonnet via OpenRouter
 - 💾 **Smart Session Management**: Auto-creates first session, manual control for additional chats
 - 🎨 **Beautiful UI**: Modern, accessible interface with Tailwind CSS v4 and ShadCN components
 
@@ -123,13 +123,13 @@ Choose from 4 distinct Naruto-inspired companions, each with unique characterist
 
 ### AI Infrastructure
 
-- **Model**: Grok-4 by x.ai via OpenRouter
-- **Features**: Enhanced conversational abilities with stronger character personality
-- **Context Window**: Limited to ≤128K tokens for cost optimization
+- **Model**: Claude 4.5 Sonnet by Anthropic via OpenRouter
+- **Features**: State-of-the-art conversational AI with exceptional empathy and nuanced personality expression
+- **Context Window**: Up to 200K tokens with full conversation history
   - System prompt: ~2K tokens
-  - Conversation history: Last 20 messages (~100K tokens)
-  - Response output: Up to 4K tokens
-- **Pricing**: $3.00/1M input tokens, $15.00/1M output tokens (≤128K tier)
+  - Full conversation history (no truncation)
+  - Response output: Up to 8K tokens
+- **Pricing**: $3.00/1M input tokens, $15.00/1M output tokens
 
 ### Admin Dashboard
 
@@ -286,7 +286,7 @@ vercel deploy
 - **Frontend**: React 19 + TypeScript + Vite
 - **UI**: Tailwind CSS v4 + ShadCN UI components
 - **Backend**: Convex (serverless + real-time database)
-- **AI**: Grok-4 by x.ai via OpenRouter
+- **AI**: Claude 4.5 Sonnet by Anthropic via OpenRouter
 - **Auth**: Auth0 (authentication + role-based access)
 - **Charts**: Recharts for analytics visualization
 - **Testing**: Vitest + React Testing Library
@@ -318,4 +318,4 @@ MIT License - Free to use for personal and commercial projects.
 
 ---
 
-**Made with ❤️ using React + Convex + Grok-4 AI**
+**Made with ❤️ using React + Convex + Claude 4.5 Sonnet AI**

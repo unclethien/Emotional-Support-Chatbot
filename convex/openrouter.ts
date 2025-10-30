@@ -174,13 +174,7 @@ export const chat = action({
     }
 
     try {
-      // Limit conversation history to stay within 128K context window (cheaper pricing tier)
-      // Rough estimate: 1 token ≈ 4 characters, system prompt ≈ 2K tokens
-      // Keep last ~100K tokens of conversation (≈25K characters per message * 15-20 messages)
-      const MAX_HISTORY_MESSAGES = 20;
-      const recentMessages = args.messages.slice(-MAX_HISTORY_MESSAGES);
-
-      // Using x-ai/grok-4 for better characteristic features
+      // Using Claude 4.5 Sonnet for high-quality emotional support conversations
       const response = await fetch(
         "https://openrouter.ai/api/v1/chat/completions",
         {
@@ -192,20 +186,27 @@ export const chat = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "x-ai/grok-4",
+            model: "anthropic/claude-sonnet-4.5",
             messages: [
               { role: "system", content: systemPrompt },
-              ...recentMessages,
+              ...args.messages,
             ],
             temperature: 0.7,
-            max_tokens: 4000, // Limit output to 4K tokens to stay under 128K total context
+            max_tokens: 8000,
           }),
         }
       );
 
       if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`OpenRouter API error: ${errorText}`);
+        console.error("OpenRouter API error details:", {
+          status: response.status,
+          statusText: response.statusText,
+          errorText,
+        });
+        throw new Error(
+          `OpenRouter API error (${response.status}): ${errorText}`
+        );
       }
 
       const data = await response.json();
@@ -213,10 +214,14 @@ export const chat = action({
         content: data.choices?.[0]?.message?.content ?? "",
         inputTokens: data.usage?.prompt_tokens ?? 0,
         outputTokens: data.usage?.completion_tokens ?? 0,
-        cost: calculateGrokCost(data.usage),
+        cost: calculateClaudeCost(data.usage),
       };
     } catch (error) {
-      console.error("OpenRouter API error:", error);
+      console.error("OpenRouter API error:", {
+        error,
+        message: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : undefined,
+      });
       throw error;
     }
   },
@@ -227,10 +232,10 @@ interface TokenUsage {
   completion_tokens?: number;
 }
 
-function calculateGrokCost(usage: TokenUsage | undefined): number {
+function calculateClaudeCost(usage: TokenUsage | undefined): number {
   if (!usage) return 0;
 
-  // Grok-4 pricing (≤128K context): $3.00 input / $15.00 output per 1M tokens
+  // Claude 4.5 Sonnet pricing: $3.00 input / $15.00 output per 1M tokens
   const inputCost = ((usage.prompt_tokens ?? 0) / 1_000_000) * 3.0;
   const outputCost = ((usage.completion_tokens ?? 0) / 1_000_000) * 15.0;
   return inputCost + outputCost;
