@@ -74,10 +74,7 @@ if (isProd && !CONVEX_URL.includes("wary-horse-534")) {
 const client = new ConvexHttpClient(CONVEX_URL);
 
 const characters = [
-  { id: "kaito", filename: "Kaito.jpg" },
-  { id: "haruto", filename: "Haruto.jpg" },
-  { id: "hinami", filename: "Hinami.jpg" },
-  { id: "riku", filename: "Riku.jpg" },
+  { id: "ellio", filename: "Ellio.jpg" },
 ];
 
 async function uploadImage(characterId: string, filename: string) {
@@ -138,7 +135,7 @@ async function main() {
     console.log("\n📋 Verification:");
     console.log("1. Check Convex production dashboard: https://dashboard.convex.dev");
     console.log("2. Navigate to Data → characterImages table");
-    console.log("3. Verify all 4 character images are present\n");
+    console.log("3. Verify Ellio character image is present\n");
   } else {
     console.log("\n📋 Next steps:");
     console.log("1. Verify images in development: npx convex dashboard");

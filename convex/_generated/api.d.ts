@@ -18,6 +18,7 @@ import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
 import type * as characterImages from "../characterImages.js";
 import type * as chat from "../chat.js";
+import type * as customCharacters from "../customCharacters.js";
 import type * as http from "../http.js";
 import type * as openrouter from "../openrouter.js";
 import type * as stats from "../stats.js";
@@ -38,6 +39,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   characterImages: typeof characterImages;
   chat: typeof chat;
+  customCharacters: typeof customCharacters;
   http: typeof http;
   openrouter: typeof openrouter;
   stats: typeof stats;

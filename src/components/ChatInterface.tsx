@@ -38,7 +38,17 @@ export default function ChatInterface({
   const chatAction = useAction(api.openrouter.chat);
 
   const { selectedPersona } = usePersonality();
-  const currentPersonality = getPersonalityInfo(selectedPersona);
+
+  // Fetch custom character if needed
+  const customCharacter = useQuery(
+    api.customCharacters.getCustomCharacter,
+    selectedPersona.startsWith("custom_") ? { characterId: selectedPersona } : "skip"
+  );
+
+  const currentPersonality = getPersonalityInfo(
+    selectedPersona,
+    customCharacter || undefined
+  );
   const navigate = useNavigate();
 
   // Auto-scroll to newest message

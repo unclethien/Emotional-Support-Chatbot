@@ -61,9 +61,27 @@ export default defineSchema({
 
   // Character avatar images stored in Convex file storage
   characterImages: defineTable({
-    characterId: v.string(), // "kaito", "haruto", "hinami", "riku"
+    characterId: v.string(), // "ellio"
     storageId: v.string(), // Convex storage ID
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("by_character", ["characterId"]),
+
+  // Custom characters created by users
+  customCharacters: defineTable({
+    userId: v.string(), // User who created this character
+    characterId: v.string(), // Unique ID for this custom character
+    friendlyName: v.string(), // Display name (e.g., "Harry Potter", "Dragon")
+    description: v.string(), // Short description for selection UI
+    systemPrompt: v.string(), // Generated personality prompt for AI
+    avatarUrl: v.string(), // Generated avatar image URL
+    createdAt: v.number(),
+    updatedAt: v.number(),
+    // Generation cost tracking
+    generationCost: v.optional(v.number()), // Total cost to generate this character
+    personalityTokensUsed: v.optional(v.number()), // Tokens used for personality generation
+    descriptionTokensUsed: v.optional(v.number()), // Tokens used for description generation
+  })
+    .index("by_user", ["userId", "createdAt"])
+    .index("by_characterId", ["characterId"]),
 });

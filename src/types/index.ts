@@ -24,15 +24,28 @@ export interface SessionWithData extends Session {
   preview: string;
 }
 
-export type Persona = "default" | "friendly" | "calm" | "motivational";
+export type Persona = "default" | string; // string to allow custom character IDs
 
 export interface PersonalityOption {
-  id: Persona;
+  id: Persona | string;
   avatar: string; // Fallback URL (public folder)
   characterId: string; // ID to fetch from Convex storage
   name: string;
   friendlyName: string;
   description: string;
+  isCustom?: boolean; // Flag to indicate if this is a custom character
+}
+
+export interface CustomCharacter {
+  _id: Id<"customCharacters">;
+  userId: string;
+  characterId: string;
+  friendlyName: string;
+  description: string;
+  systemPrompt: string;
+  avatarUrl: string;
+  createdAt: number;
+  updatedAt: number;
 }
 
 export interface UsageStats {

@@ -16,7 +16,7 @@ export const generateUploadUrl = mutation({
  */
 export const saveCharacterImage = mutation({
   args: {
-    characterId: v.string(), // "kaito", "haruto", "hinami", "riku"
+    characterId: v.string(), // "ellio"
     storageId: v.string(),
   },
   handler: async (ctx, args) => {
