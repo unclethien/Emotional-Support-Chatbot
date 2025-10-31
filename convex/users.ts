@@ -11,9 +11,9 @@ export const upsertUser = mutation({
     picture: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) {
-      throw new Error("Not authenticated");
+    // Validate that userId is not empty
+    if (!args.userId || !args.email) {
+      throw new Error("userId and email are required");
     }
 
     // Check if user exists
