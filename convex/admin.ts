@@ -77,16 +77,31 @@ export const getAllUsers = query({
       }
     }
 
-    return Array.from(userMap.values()).map((user) => ({
-      id: user.userId,
-      joinedAt: user.firstSeen,
-      lastActive: user.lastActive,
-      totalSessions: user.totalSessions,
-      totalMessages: user.totalMessages,
-      totalCost: user.totalCost,
-      preferredPersona: user.preferredPersona,
-      status: getUserStatus(user.lastActive),
-    }));
+    // Enrich with user profile data
+    const enrichedUsers = await Promise.all(
+      Array.from(userMap.values()).map(async (user) => {
+        const userProfile = await ctx.db
+          .query("users")
+          .withIndex("by_userId", (q) => q.eq("userId", user.userId))
+          .first();
+
+        return {
+          id: user.userId,
+          name: userProfile?.name,
+          email: userProfile?.email,
+          picture: userProfile?.picture,
+          joinedAt: user.firstSeen,
+          lastActive: user.lastActive,
+          totalSessions: user.totalSessions,
+          totalMessages: user.totalMessages,
+          totalCost: user.totalCost,
+          preferredPersona: user.preferredPersona,
+          status: getUserStatus(user.lastActive),
+        };
+      })
+    );
+
+    return enrichedUsers;
   },
 });
 

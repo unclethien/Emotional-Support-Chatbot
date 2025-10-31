@@ -2,9 +2,9 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import PersonalityToggle from "./PersonalityToggle";
 import PersonalityOptions from "./PersonalityOptions";
+import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { Plus, Trash2, LogOut } from "lucide-react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
@@ -12,6 +12,7 @@ import type { Id } from "../../convex/_generated/dataModel";
 import { formatDistanceToNow } from "date-fns";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
+import { getPersonalityInfo } from "@/lib/personalities";
 
 export type SessionSidebarRef = {
   openMobileMenu: () => void;
@@ -71,6 +72,7 @@ function SidebarContent({
 }: SessionSidebarProps) {
   const sessions = useQuery(api.chat.getSessions);
   const deleteSession = useMutation(api.chat.deleteSession);
+  const customCharacters = useQuery(api.customCharacters.getCustomCharacters) ?? [];
   const { logout, user } = useAuth0();
 
   const handleLogout = () => {
@@ -124,52 +126,80 @@ function SidebarContent({
               </h3>
             </div>
             <div className="p-4 space-y-2">
-              {sessions?.map((session) => (
-                <Card
-                  key={session._id}
-                  className={`p-3 cursor-pointer transition-all hover:border-primary ${
-                    session._id === currentSessionId
-                      ? "border-primary bg-primary/5"
-                      : ""
-                  }`}
-                  onClick={() => onLoadSession(session._id)}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Badge variant="outline" className="text-xs">
-                          {session.persona === "default"
-                            ? "🤖"
-                            : session.persona === "friendly"
-                              ? "🤗"
-                              : session.persona === "calm"
-                                ? "🧘"
-                                : "⚡"}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">
-                          {formatDistanceToNow(new Date(session.createdAt), {
-                            addSuffix: true,
-                          })}
-                        </span>
+              {sessions?.map((session) => {
+                // Get character info for this session
+                const customChar = session.persona.startsWith("custom_")
+                  ? customCharacters.find((c) => c.characterId === session.persona)
+                  : undefined;
+
+                const characterInfo = getPersonalityInfo(
+                  session.persona,
+                  customChar
+                );
+
+                return (
+                  <Card
+                    key={session._id}
+                    className={`p-3 cursor-pointer transition-all hover:border-primary ${
+                      session._id === currentSessionId
+                        ? "border-primary bg-primary/5"
+                        : ""
+                    }`}
+                    onClick={() => onLoadSession(session._id)}
+                  >
+                    <div className="flex items-start gap-3">
+                      {/* Character Avatar */}
+                      <div className="flex-shrink-0">
+                        {customChar ? (
+                          <img
+                            src={customChar.avatarUrl}
+                            alt={characterInfo.friendlyName}
+                            className="w-10 h-10 rounded-full border-2 border-border"
+                          />
+                        ) : (
+                          <CharacterAvatar
+                            characterId={characterInfo.characterId}
+                            fallbackSrc={characterInfo.avatar}
+                            alt={characterInfo.friendlyName}
+                            fallbackText={characterInfo.friendlyName[0]}
+                            className="w-10 h-10 border-2 border-border"
+                          />
+                        )}
                       </div>
-                      <p className="text-sm line-clamp-2 break-words">
-                        {session.preview || "New conversation"}
-                      </p>
-                      <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-                        <span>{session.messageCount} messages</span>
+
+                      {/* Session Info */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-medium text-foreground truncate">
+                            {characterInfo.friendlyName}
+                          </span>
+                          <span className="text-xs text-muted-foreground flex-shrink-0">
+                            {formatDistanceToNow(new Date(session.createdAt), {
+                              addSuffix: true,
+                            })}
+                          </span>
+                        </div>
+                        <p className="text-sm text-muted-foreground line-clamp-2 break-words">
+                          {session.preview || "New conversation"}
+                        </p>
+                        <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
+                          <span>{session.messageCount} messages</span>
+                        </div>
                       </div>
+
+                      {/* Delete Button */}
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 flex-shrink-0"
+                        onClick={(e) => handleDeleteSession(session._id, e)}
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </Button>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 flex-shrink-0"
-                      onClick={(e) => handleDeleteSession(session._id, e)}
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
-                  </div>
-                </Card>
-              ))}
+                  </Card>
+                );
+              })}
 
               {sessions?.length === 0 && (
                 <div className="text-center text-sm text-muted-foreground py-8">

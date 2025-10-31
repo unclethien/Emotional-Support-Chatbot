@@ -74,7 +74,7 @@ if (isProd && !CONVEX_URL.includes("wary-horse-534")) {
 const client = new ConvexHttpClient(CONVEX_URL);
 
 const characters = [
-  { id: "ellio", filename: "Ellio.jpg" },
+  { id: "ellio", filename: "Ellio.png" },
 ];
 
 async function uploadImage(characterId: string, filename: string) {
@@ -84,7 +84,8 @@ async function uploadImage(characterId: string, filename: string) {
     // Read the image file
     const imagePath = resolve(__dirname, "../public/characters", filename);
     const imageData = readFileSync(imagePath);
-    const blob = new Blob([imageData], { type: "image/jpeg" });
+    const mimeType = filename.endsWith('.png') ? 'image/png' : 'image/jpeg';
+    const blob = new Blob([imageData], { type: mimeType });
 
     // Get upload URL from Convex
     const uploadUrl = await client.mutation(api.characterImages.generateUploadUrl, {});
@@ -92,7 +93,7 @@ async function uploadImage(characterId: string, filename: string) {
     // Upload the file
     const uploadResponse = await fetch(uploadUrl, {
       method: "POST",
-      headers: { "Content-Type": "image/jpeg" },
+      headers: { "Content-Type": mimeType },
       body: blob,
     });
 

@@ -5,6 +5,7 @@ import DataTable, { type Column } from "@/components/dashboard/DataTable";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Select,
   SelectContent,
@@ -46,9 +47,10 @@ export default function UsersPage() {
 
   // Filter users
   const filteredUsers = allUsers.filter((user) => {
-    const matchesSearch = user.id
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      user.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email?.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus =
       statusFilter === "all" || user.status === statusFilter;
     return matchesSearch && matchesStatus;
@@ -56,18 +58,29 @@ export default function UsersPage() {
 
   const columns: Column<(typeof allUsers)[0]>[] = [
     {
-      key: "id",
-      label: "User ID",
+      key: "email",
+      label: "User",
       sortable: true,
       render: (user) => (
-        <div>
-          <p className="font-medium font-mono text-sm">
-            {user.id.slice(0, 8)}...
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Joined{" "}
-            {formatDistanceToNow(new Date(user.joinedAt), { addSuffix: true })}
-          </p>
+        <div className="flex items-center gap-3">
+          <Avatar className="h-10 w-10">
+            <AvatarImage src={user.picture} alt={user.name || user.email} />
+            <AvatarFallback>
+              {(user.name || user.email || "U")
+                .slice(0, 2)
+                .toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-medium">{user.name || "Unknown"}</p>
+            <p className="text-xs text-muted-foreground">{user.email}</p>
+            <p className="text-xs text-muted-foreground">
+              Joined{" "}
+              {formatDistanceToNow(new Date(user.joinedAt), {
+                addSuffix: true,
+              })}
+            </p>
+          </div>
         </div>
       ),
     },
@@ -145,6 +158,8 @@ export default function UsersPage() {
     }
 
     const columns = [
+      { key: "name", label: "Name" },
+      { key: "email", label: "Email" },
       { key: "id", label: "User ID" },
       { key: "status", label: "Status" },
       { key: "totalSessions", label: "Total Sessions" },

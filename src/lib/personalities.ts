@@ -3,7 +3,7 @@ import type { PersonalityOption, Persona } from "../types";
 export const PERSONALITIES: PersonalityOption[] = [
   {
     id: "default",
-    avatar: "/characters/Ellio.jpg", // Fallback
+    avatar: "/characters/Ellio.png", // Fallback
     characterId: "ellio", // Convex storage ID
     name: "Your Supportive Companion",
     friendlyName: "Ellio",
