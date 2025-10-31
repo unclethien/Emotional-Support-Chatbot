@@ -15,7 +15,7 @@ import type {
 } from "convex/server";
 import type * as admin from "../admin.js";
 import type * as analytics from "../analytics.js";
-import type * as auth from "../auth.js";
+import type * as auth from "../auth/auth.js";
 import type * as characterImages from "../characterImages.js";
 import type * as chat from "../chat.js";
 import type * as customCharacters from "../customCharacters.js";

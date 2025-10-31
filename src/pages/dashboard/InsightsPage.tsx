@@ -19,7 +19,8 @@ import {
 
 export default function InsightsPage() {
   const insights = useQuery(api.admin.getDashboardInsights);
-  const seriesData = useQuery(api.admin.getOverviewSeries);
+  // Fix: pass two arguments to useQuery for getOverviewSeries
+  const seriesData = useQuery(api.admin.getOverviewSeries, {});
 
   if (!insights || !seriesData) {
     return (
@@ -136,9 +137,7 @@ export default function InsightsPage() {
 
         {/* Message Volume Chart */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">
-            Message & Words Volume
-          </h3>
+          <h3 className="text-lg font-semibold mb-4">Message & Words Volume</h3>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
