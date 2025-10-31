@@ -15,7 +15,7 @@ import type {
 } from "convex/server";
 import type * as admin from "../admin.js";
 import type * as analytics from "../analytics.js";
-import type * as auth from "../auth/auth.js";
+import type * as auth_auth from "../auth/auth.js";
 import type * as characterImages from "../characterImages.js";
 import type * as chat from "../chat.js";
 import type * as customCharacters from "../customCharacters.js";
@@ -36,7 +36,7 @@ import type * as users from "../users.js";
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   analytics: typeof analytics;
-  auth: typeof auth;
+  "auth/auth": typeof auth_auth;
   characterImages: typeof characterImages;
   chat: typeof chat;
   customCharacters: typeof customCharacters;
