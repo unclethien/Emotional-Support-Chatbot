@@ -4,11 +4,24 @@ import { Card } from "@/components/ui/card";
 import { Clock, Users, Zap, DollarSign } from "lucide-react";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import {
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
 
 export default function InsightsPage() {
   const insights = useQuery(api.admin.getDashboardInsights);
+  const seriesData = useQuery(api.admin.getOverviewSeries);
 
-  if (!insights) {
+  if (!insights || !seriesData) {
     return (
       <DashboardLayout>
         <div className="flex items-center justify-center h-full min-h-[400px]">
@@ -20,6 +33,19 @@ export default function InsightsPage() {
       </DashboardLayout>
     );
   }
+
+  // Prepare chart data by merging timestamps
+  const chartData = seriesData.dau.map((d, idx) => ({
+    date: d.ts,
+    dau: d.value,
+    wau: seriesData.wau[idx].value,
+    mau: seriesData.mau[idx].value,
+    messages: seriesData.messageVolume[idx].value,
+    words: seriesData.wordsVolume[idx].value,
+    chatCost: seriesData.dailyChatCost[idx].value,
+    geminiCost: seriesData.dailyGeminiCost[idx].value,
+    totalCost: seriesData.dailyCost[idx].value,
+  }));
 
   return (
     <DashboardLayout>
@@ -64,18 +90,135 @@ export default function InsightsPage() {
           />
         </div>
 
-        {/* Charts Coming Soon Placeholder */}
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 rounded-lg p-8 border-2 border-dashed border-primary/20">
-          <div className="text-center space-y-2">
-            <h3 className="text-xl font-semibold text-primary">
-              📊 Time-Series Charts Coming Soon
-            </h3>
-            <p className="text-muted-foreground">
-              Historical trend analysis will be available once we implement data
-              tracking over time.
-            </p>
-          </div>
-        </div>
+        {/* User Activity Chart */}
+        <Card className="p-6">
+          <h3 className="text-lg font-semibold mb-4">User Activity Trends</h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <LineChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis
+                dataKey="date"
+                tick={{ fontSize: 12 }}
+                tickFormatter={(value) => {
+                  const date = new Date(value);
+                  return `${date.getMonth() + 1}/${date.getDate()}`;
+                }}
+              />
+              <YAxis />
+              <Tooltip
+                labelFormatter={(value) => new Date(value).toLocaleDateString()}
+              />
+              <Legend />
+              <Line
+                type="monotone"
+                dataKey="dau"
+                stroke="#3b82f6"
+                name="Daily Active Users"
+                strokeWidth={2}
+              />
+              <Line
+                type="monotone"
+                dataKey="wau"
+                stroke="#10b981"
+                name="Weekly Active Users"
+                strokeWidth={2}
+              />
+              <Line
+                type="monotone"
+                dataKey="mau"
+                stroke="#8b5cf6"
+                name="Monthly Active Users"
+                strokeWidth={2}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </Card>
+
+        {/* Message Volume Chart */}
+        <Card className="p-6">
+          <h3 className="text-lg font-semibold mb-4">
+            Message & Words Volume
+          </h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <AreaChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis
+                dataKey="date"
+                tick={{ fontSize: 12 }}
+                tickFormatter={(value) => {
+                  const date = new Date(value);
+                  return `${date.getMonth() + 1}/${date.getDate()}`;
+                }}
+              />
+              <YAxis yAxisId="left" />
+              <YAxis yAxisId="right" orientation="right" />
+              <Tooltip
+                labelFormatter={(value) => new Date(value).toLocaleDateString()}
+              />
+              <Legend />
+              <Area
+                yAxisId="left"
+                type="monotone"
+                dataKey="messages"
+                stroke="#3b82f6"
+                fill="#3b82f6"
+                fillOpacity={0.6}
+                name="Messages"
+              />
+              <Area
+                yAxisId="right"
+                type="monotone"
+                dataKey="words"
+                stroke="#10b981"
+                fill="#10b981"
+                fillOpacity={0.4}
+                name="Words"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </Card>
+
+        {/* Cost Breakdown Chart */}
+        <Card className="p-6">
+          <h3 className="text-lg font-semibold mb-4">
+            Daily Cost Breakdown (Chat vs Gemini)
+          </h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <AreaChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis
+                dataKey="date"
+                tick={{ fontSize: 12 }}
+                tickFormatter={(value) => {
+                  const date = new Date(value);
+                  return `${date.getMonth() + 1}/${date.getDate()}`;
+                }}
+              />
+              <YAxis />
+              <Tooltip
+                labelFormatter={(value) => new Date(value).toLocaleDateString()}
+                formatter={(value: number) => `$${value.toFixed(4)}`}
+              />
+              <Legend />
+              <Area
+                type="monotone"
+                dataKey="chatCost"
+                stackId="1"
+                stroke="#3b82f6"
+                fill="#3b82f6"
+                name="Chat Cost (Claude)"
+              />
+              <Area
+                type="monotone"
+                dataKey="geminiCost"
+                stackId="1"
+                stroke="#f59e0b"
+                fill="#f59e0b"
+                name="Gemini Cost (Character Gen)"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </Card>
 
         {/* Persona Distribution */}
         <Card className="p-6">
