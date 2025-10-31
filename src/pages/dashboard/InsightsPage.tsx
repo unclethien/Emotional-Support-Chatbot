@@ -132,7 +132,27 @@ export default function InsightsPage() {
         </Card>
 
         {/* Cost Analysis */}
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <Card className="p-6">
+            <p className="text-sm text-muted-foreground">Chat Cost (Claude)</p>
+            <p className="text-3xl font-bold mt-2">
+              ${insights.chatCost.toFixed(2)}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Conversation messages
+            </p>
+          </Card>
+          <Card className="p-6">
+            <p className="text-sm text-muted-foreground">
+              Gemini Cost (Character Gen)
+            </p>
+            <p className="text-3xl font-bold mt-2">
+              ${insights.geminiCost.toFixed(2)}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Custom character creation
+            </p>
+          </Card>
           <Card className="p-6">
             <p className="text-sm text-muted-foreground">Total Platform Cost</p>
             <p className="text-3xl font-bold mt-2">
@@ -150,15 +170,6 @@ export default function InsightsPage() {
             <p className="text-xs text-muted-foreground mt-1">
               Across all sessions
             </p>
-          </Card>
-          <Card className="p-6">
-            <p className="text-sm text-muted-foreground">
-              Avg. Messages Per Session
-            </p>
-            <p className="text-3xl font-bold mt-2">
-              {insights.avgMessagesPerSession.toFixed(1)}
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">Per session</p>
           </Card>
         </div>
       </div>

@@ -34,6 +34,7 @@ export const getAllUsers = query({
     // Group sessions by user
     const sessions = await ctx.db.query("sessions").collect();
     const messages = await ctx.db.query("messages").collect();
+    const customCharacters = await ctx.db.query("customCharacters").collect();
 
     // Create user map
     const userMap = new Map<
@@ -42,7 +43,8 @@ export const getAllUsers = query({
         userId: string;
         totalSessions: number;
         totalMessages: number;
-        totalCost: number;
+        chatCost: number;
+        geminiCost: number;
         lastActive: number;
         firstSeen: number;
         preferredPersona: string;
@@ -62,17 +64,38 @@ export const getAllUsers = query({
       if (existing) {
         existing.totalSessions++;
         existing.totalMessages += sessionMessages.length;
-        existing.totalCost += sessionCost;
+        existing.chatCost += sessionCost;
         existing.lastActive = Math.max(existing.lastActive, session.updatedAt);
       } else {
         userMap.set(session.userId, {
           userId: session.userId,
           totalSessions: 1,
           totalMessages: sessionMessages.length,
-          totalCost: sessionCost,
+          chatCost: sessionCost,
+          geminiCost: 0,
           lastActive: session.updatedAt,
           firstSeen: session.createdAt,
           preferredPersona: session.persona,
+        });
+      }
+    }
+
+    // Add Gemini costs from custom characters
+    for (const character of customCharacters) {
+      const existing = userMap.get(character.userId);
+      if (existing) {
+        existing.geminiCost += character.generationCost ?? 0;
+      } else {
+        // User created characters but has no sessions yet
+        userMap.set(character.userId, {
+          userId: character.userId,
+          totalSessions: 0,
+          totalMessages: 0,
+          chatCost: 0,
+          geminiCost: character.generationCost ?? 0,
+          lastActive: character.updatedAt,
+          firstSeen: character.createdAt,
+          preferredPersona: "default",
         });
       }
     }
@@ -94,7 +117,9 @@ export const getAllUsers = query({
           lastActive: user.lastActive,
           totalSessions: user.totalSessions,
           totalMessages: user.totalMessages,
-          totalCost: user.totalCost,
+          chatCost: user.chatCost,
+          geminiCost: user.geminiCost,
+          totalCost: user.chatCost + user.geminiCost,
           preferredPersona: user.preferredPersona,
           status: getUserStatus(user.lastActive),
         };
@@ -170,6 +195,7 @@ export const getDashboardInsights = query({
 
     const sessions = await ctx.db.query("sessions").collect();
     const messages = await ctx.db.query("messages").collect();
+    const customCharacters = await ctx.db.query("customCharacters").collect();
 
     // Calculate unique users
     const uniqueUsers = new Set(sessions.map((s) => s.userId));
@@ -187,7 +213,12 @@ export const getDashboardInsights = query({
     );
 
     // Total costs
-    const totalCost = messages.reduce((sum, m) => sum + (m.cost ?? 0), 0);
+    const chatCost = messages.reduce((sum, m) => sum + (m.cost ?? 0), 0);
+    const geminiCost = customCharacters.reduce(
+      (sum, c) => sum + (c.generationCost ?? 0),
+      0
+    );
+    const totalCost = chatCost + geminiCost;
 
     // Persona distribution
     const personaMap = new Map<
@@ -222,6 +253,8 @@ export const getDashboardInsights = query({
       newUsers: newUserIds.size,
       totalSessions: sessions.length,
       totalMessages: messages.length,
+      chatCost,
+      geminiCost,
       totalCost,
       avgMessagesPerSession:
         sessions.length > 0 ? messages.length / sessions.length : 0,
@@ -348,11 +381,25 @@ export const getOverviewKPI = query({
         .map((s) => s.userId)
     );
 
-    // Total costs
-    const totalCost = filteredMessages.reduce(
+    // Total chat costs
+    const chatCost = filteredMessages.reduce(
       (sum, m) => sum + (m.cost ?? 0),
       0
     );
+
+    // Get all custom characters and calculate Gemini generation cost
+    const allCustomCharacters = await ctx.db
+      .query("customCharacters")
+      .collect();
+    const filteredCustomCharacters = allCustomCharacters.filter(
+      (c) => c.createdAt >= fromMs && c.createdAt <= toMs
+    );
+    const geminiCost = filteredCustomCharacters.reduce(
+      (sum, c) => sum + (c.generationCost ?? 0),
+      0
+    );
+
+    const totalCost = chatCost + geminiCost;
 
     // Count only user messages for avg words per message
     const userMessages = filteredMessages.filter((m) => m.role === "user");
@@ -365,6 +412,8 @@ export const getOverviewKPI = query({
       totalUsers: uniqueUsers.size,
       activeUsers7d: activeUserIds.size,
       totalMessages: filteredMessages.length,
+      chatCost,
+      geminiCost,
       totalCost,
       totalSessions: filteredSessions.length,
       avgMessagesPerSession:
@@ -393,6 +442,7 @@ export const getOverviewSeries = query({
 
     const sessions = await ctx.db.query("sessions").collect();
     const messages = await ctx.db.query("messages").collect();
+    const customCharacters = await ctx.db.query("customCharacters").collect();
 
     // Get last 30 days by default
     const days = 30;
@@ -406,7 +456,8 @@ export const getOverviewSeries = query({
     const dailyActiveUsersMap = new Map<string, Set<string>>();
     const messageVolumeMap = new Map<string, number>();
     const wordsVolumeMap = new Map<string, number>();
-    const dailyCostMap = new Map<string, number>();
+    const dailyChatCostMap = new Map<string, number>();
+    const dailyGeminiCostMap = new Map<string, number>();
 
     // Populate maps
     for (let time = startTime; time <= now; time += dayMs) {
@@ -414,7 +465,8 @@ export const getOverviewSeries = query({
       dailyActiveUsersMap.set(date, new Set());
       messageVolumeMap.set(date, 0);
       wordsVolumeMap.set(date, 0);
-      dailyCostMap.set(date, 0);
+      dailyChatCostMap.set(date, 0);
+      dailyGeminiCostMap.set(date, 0);
     }
 
     // Process sessions for active users
@@ -451,10 +503,27 @@ export const getOverviewSeries = query({
           );
         }
 
-        if (dailyCostMap.has(messageDate)) {
-          dailyCostMap.set(
+        if (dailyChatCostMap.has(messageDate)) {
+          dailyChatCostMap.set(
             messageDate,
-            dailyCostMap.get(messageDate)! + (message.cost ?? 0)
+            dailyChatCostMap.get(messageDate)! + (message.cost ?? 0)
+          );
+        }
+      }
+    }
+
+    // Process custom characters for Gemini costs
+    for (const character of customCharacters) {
+      if (character.createdAt >= startTime && character.createdAt <= now) {
+        const characterDate = new Date(character.createdAt)
+          .toISOString()
+          .split("T")[0];
+
+        if (dailyGeminiCostMap.has(characterDate)) {
+          dailyGeminiCostMap.set(
+            characterDate,
+            dailyGeminiCostMap.get(characterDate)! +
+              (character.generationCost ?? 0)
           );
         }
       }
@@ -509,9 +578,21 @@ export const getOverviewSeries = query({
         ts: date,
         value: wordsVolumeMap.get(date)!,
       })),
+      dailyChatCost: dates.map((date) => ({
+        ts: date,
+        value: Number(dailyChatCostMap.get(date)!.toFixed(4)),
+      })),
+      dailyGeminiCost: dates.map((date) => ({
+        ts: date,
+        value: Number(dailyGeminiCostMap.get(date)!.toFixed(4)),
+      })),
       dailyCost: dates.map((date) => ({
         ts: date,
-        value: Number(dailyCostMap.get(date)!.toFixed(4)),
+        value: Number(
+          (
+            dailyChatCostMap.get(date)! + dailyGeminiCostMap.get(date)!
+          ).toFixed(4)
+        ),
       })),
     };
   },

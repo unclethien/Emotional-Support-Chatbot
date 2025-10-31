@@ -116,7 +116,15 @@ export default function UsersPage() {
       key: "totalCost",
       label: "Total Cost",
       sortable: true,
-      render: (user) => `$${user.totalCost.toFixed(2)}`,
+      render: (user) => (
+        <div>
+          <p className="font-medium">${user.totalCost.toFixed(2)}</p>
+          <p className="text-xs text-muted-foreground">
+            Chat: ${user.chatCost.toFixed(2)} | Gemini: $
+            {user.geminiCost.toFixed(2)}
+          </p>
+        </div>
+      ),
     },
     {
       key: "lastActive",
@@ -164,6 +172,16 @@ export default function UsersPage() {
       { key: "status", label: "Status" },
       { key: "totalSessions", label: "Total Sessions" },
       { key: "totalMessages", label: "Total Messages" },
+      {
+        key: "chatCost",
+        label: "Chat Cost",
+        format: (value: unknown) => formatCurrencyForCSV(value as number),
+      },
+      {
+        key: "geminiCost",
+        label: "Gemini Cost",
+        format: (value: unknown) => formatCurrencyForCSV(value as number),
+      },
       {
         key: "totalCost",
         label: "Total Cost",
