@@ -64,7 +64,7 @@ export const generatePersonality = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash-latest:free",
+            model: "google/gemini-2.5-flash",
             messages: [
               { role: "system", content: PERSONALITY_GENERATION_PROMPT },
               {
@@ -88,6 +88,8 @@ export const generatePersonality = action({
       const promptData = await promptResponse.json();
       const systemPrompt = promptData.choices?.[0]?.message?.content ?? "";
       const personalityTokens = promptData.usage?.total_tokens ?? 0;
+      const personalityPromptTokens = promptData.usage?.prompt_tokens ?? 0;
+      const personalityCompletionTokens = promptData.usage?.completion_tokens ?? 0;
 
       // Generate description
       const descResponse = await fetch(
@@ -101,7 +103,7 @@ export const generatePersonality = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash-latest:free",
+            model: "google/gemini-2.5-flash",
             messages: [
               { role: "system", content: DESCRIPTION_GENERATION_PROMPT },
               {
@@ -125,10 +127,18 @@ export const generatePersonality = action({
       const descData = await descResponse.json();
       const description = descData.choices?.[0]?.message?.content ?? "";
       const descriptionTokens = descData.usage?.total_tokens ?? 0;
+      const descriptionPromptTokens = descData.usage?.prompt_tokens ?? 0;
+      const descriptionCompletionTokens = descData.usage?.completion_tokens ?? 0;
 
       // Calculate cost for Gemini 2.5 Flash
-      // Note: Free tier has $0 cost, but we track tokens for monitoring
-      const totalCost = 0; // Free tier
+      // Pricing: $0.0000003/prompt token, $0.0000025/completion token
+      const personalityCost =
+        personalityPromptTokens * 0.0000003 +
+        personalityCompletionTokens * 0.0000025;
+      const descriptionCost =
+        descriptionPromptTokens * 0.0000003 +
+        descriptionCompletionTokens * 0.0000025;
+      const totalCost = personalityCost + descriptionCost;
 
       return {
         systemPrompt: systemPrompt.trim(),
@@ -168,7 +178,7 @@ export const generateAvatar = action({
             "X-Title": "Emotional Support Chatbot",
           },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash-latest:free",
+            model: "google/gemini-2.5-flash",
             messages: [
               {
                 role: "user",
