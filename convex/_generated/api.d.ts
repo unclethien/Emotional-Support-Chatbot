@@ -10,7 +10,6 @@
 
 import type * as admin from "../admin.js";
 import type * as analytics from "../analytics.js";
-import type * as auth_auth from "../auth/auth.js";
 import type * as characterImages from "../characterImages.js";
 import type * as chat from "../chat.js";
 import type * as customCharacters from "../customCharacters.js";
@@ -37,7 +36,6 @@ import type {
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   analytics: typeof analytics;
-  "auth/auth": typeof auth_auth;
   characterImages: typeof characterImages;
   chat: typeof chat;
   customCharacters: typeof customCharacters;
